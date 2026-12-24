@@ -3,670 +3,409 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imran Umar — CV</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #f0f4f8;
-      color: #1a202c;
-      min-height: 100vh;
-      padding: 40px 20px;
-    }
-
-    /* ── Print button ── */
-    .print-bar {
-      max-width: 900px;
-      margin: 0 auto 20px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s;
-      text-decoration: none;
-    }
-    .btn-primary { background: #0891b2; color: #fff; }
-    .btn-primary:hover { background: #0e7490; }
-    .btn-secondary { background: #fff; color: #374151; border: 1px solid #d1d5db; }
-    .btn-secondary:hover { background: #f9fafb; }
-
-    /* ── CV Card ── */
-    .cv {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.12);
-    }
-
-    /* ── Header ── */
-    .cv-header {
-      background: linear-gradient(135deg, #0a2540 0%, #0e3a6e 60%, #1a5276 100%);
-      padding: 48px 56px 40px;
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      position: relative;
-      overflow: hidden;
-    }
-    .cv-header::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 220px; height: 220px;
-      background: rgba(6,182,212,0.08);
-      border-radius: 50%;
-    }
-    .cv-header::after {
-      content: '';
-      position: absolute;
-      bottom: -40px; left: 40%;
-      width: 140px; height: 140px;
-      background: rgba(6,182,212,0.05);
-      border-radius: 50%;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      flex-shrink: 0;
-      z-index: 1;
-    }
-    .avatar-wrap img {
-      width: 110px;
-      height: 110px;
-      border-radius: 16px;
-      object-fit: cover;
-      object-position: top;
-      border: 3px solid rgba(6,182,212,0.5);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .avatar-wrap .dot {
-      position: absolute;
-      bottom: -4px; right: -4px;
-      width: 18px; height: 18px;
-      background: #22c55e;
-      border: 3px solid #0a2540;
-      border-radius: 50%;
-    }
-
-    .header-text { z-index: 1; }
-    .header-text h1 {
-      font-size: 32px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.5px;
-      margin-bottom: 4px;
-    }
-    .header-text h1 span { color: #06b6d4; }
-    .header-text .role {
-      font-size: 15px;
-      color: #94a3b8;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      color: #cbd5e1;
-      text-decoration: none;
-    }
-    .contact-item i { color: #06b6d4; font-size: 11px; }
-    .contact-item:hover { color: #06b6d4; }
-
-    /* ── Body ── */
-    .cv-body {
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      min-height: 500px;
-    }
-
-    /* ── Main column ── */
-    .cv-main { padding: 40px 48px 48px; border-right: 1px solid #e5e7eb; }
-
-    /* ── Sidebar ── */
-    .cv-side { padding: 40px 32px 48px; background: #f8fafc; }
-
-    /* ── Section titles ── */
-    .sec-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #0891b2;
-      margin-bottom: 18px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e0f2fe;
-    }
-    .sec-title i { font-size: 12px; }
-
-    .section { margin-bottom: 32px; }
-
-    /* ── Summary ── */
-    .summary-text {
-      font-size: 13.5px;
-      line-height: 1.8;
-      color: #374151;
-    }
-
-    /* ── Experience / Education blocks ── */
-    .block { margin-bottom: 22px; }
-    .block:last-child { margin-bottom: 0; }
-
-    .block-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 4px;
-    }
-    .block-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #111827;
-    }
-    .block-date {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #0891b2;
-      background: #e0f2fe;
-      padding: 2px 10px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
-    .block-sub {
-      font-size: 13px;
-      font-weight: 500;
-      color: #0891b2;
-      margin-bottom: 8px;
-    }
-    .block-org {
-      font-size: 12.5px;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
-    .block-bullets {
-      list-style: none;
-      padding: 0;
-    }
-    .block-bullets li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13px;
-      color: #374151;
-      margin-bottom: 5px;
-      line-height: 1.6;
-    }
-    .block-bullets li::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      background: #06b6d4;
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-top: 7px;
-    }
-
-    /* ── Project card ── */
-    .project-card {
-      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
-      border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-    .project-card:last-child { margin-bottom: 0; }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 8px;
-    }
-    .project-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0c4a6e;
-      max-width: 78%;
-      line-height: 1.4;
-    }
-    .project-status {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #15803d;
-      background: #dcfce7;
-      border: 1px solid #bbf7d0;
-      padding: 2px 10px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
-    .project-status span {
-      width: 5px; height: 5px;
-      background: #22c55e;
-      border-radius: 50%;
-    }
-    .project-desc {
-      font-size: 12.5px;
-      color: #374151;
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      font-size: 11px;
-      font-weight: 500;
-      color: #0e7490;
-      background: #fff;
-      border: 1px solid #bae6fd;
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-
-    /* ── Sidebar skills ── */
-    .skill-group { margin-bottom: 20px; }
-    .skill-group-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #374151;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-    .skill-item {
-      margin-bottom: 10px;
-    }
-    .skill-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #4b5563;
-      margin-bottom: 4px;
-    }
-    .skill-bar {
-      height: 5px;
-      background: #e5e7eb;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .skill-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #06b6d4, #0ea5e9);
-      border-radius: 4px;
-    }
-
-    /* tag pills in sidebar */
-    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-    .pill {
-      font-size: 11px;
-      font-weight: 500;
-      color: #0e7490;
-      background: #e0f2fe;
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-
-    /* cert list */
-    .cert-list { list-style: none; padding: 0; }
-    .cert-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 12px;
-      color: #374151;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .cert-list li i {
-      color: #0891b2;
-      font-size: 11px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* strength pills */
-    .strength-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .strength-pill {
-      font-size: 11px;
-      font-weight: 600;
-      background: #fff;
-      color: #374151;
-      border: 1px solid #d1d5db;
-      padding: 4px 12px;
-      border-radius: 20px;
-    }
-
-    /* education side block */
-    .edu-block {
-      background: linear-gradient(135deg, #0a2540, #0e3a6e);
-      border-radius: 14px;
-      padding: 18px;
-      color: #fff;
-      margin-bottom: 16px;
-    }
-    .edu-block .edu-degree {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .edu-block .edu-school {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 10px;
-    }
-    .edu-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .edu-badge {
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(6,182,212,0.15);
-      color: #06b6d4;
-      border: 1px solid rgba(6,182,212,0.3);
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-
-    /* ── Print styles ── */
-    @media print {
-      body { background: #fff; padding: 0; }
-      .print-bar { display: none; }
-      .cv { box-shadow: none; border-radius: 0; max-width: 100%; }
-      .cv-header { padding: 32px 40px 28px; }
-      .cv-main { padding: 28px 40px 32px; }
-      .cv-side { padding: 28px 24px 32px; }
-      .section { margin-bottom: 22px; }
-      @page { margin: 0.4in; size: A4; }
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 700px) {
-      .cv-body { grid-template-columns: 1fr; }
-      .cv-main { border-right: none; border-bottom: 1px solid #e5e7eb; padding: 28px 24px; }
-      .cv-side { padding: 28px 24px; }
-      .cv-header { flex-direction: column; align-items: flex-start; padding: 32px 24px; gap: 20px; }
-      .header-text h1 { font-size: 26px; }
-      .contact-row { gap: 12px; }
-      .block-header { flex-direction: column; gap: 6px; }
-    }
-  </style>
+  <meta name="description" content="Curriculum Vitae of Umar Imran Bin — Computer Science Graduate (Network Engineering, Cybersecurity, AI &amp; Machine Learning).">
+  <title>Umar Imran Bin — Curriculum Vitae</title>
+  <link rel="stylesheet" href="cv/cv.css">
 </head>
 <body>
+  <header class="preview-toolbar no-print" aria-label="CV actions">
+    <div class="toolbar-meta">
+      <span class="toolbar-title">Umar Imran Bin &mdash; Curriculum Vitae</span>
+      <span class="toolbar-sub">ATS-friendly, single-column, photograph-free edition (December 2026)</span>
+    </div>
+    <div class="toolbar-actions">
+      <a class="toolbar-btn toolbar-btn-outline" href="./index.html">&larr; Back to Portfolio</a>
+      <button type="button" class="toolbar-btn toolbar-btn-navy" onclick="window.print()">Print / Save PDF</button>
+      <a class="toolbar-btn toolbar-btn-primary" href="./Umar_Imran_Bin_CV.pdf" download="Umar_Imran_Bin_CV.pdf">Download PDF</a>
+    </div>
+  </header>
 
-  <!-- Print / Download bar -->
-  <div class="print-bar">
-    <a href="./index.html" class="btn btn-secondary">
-      <i class="fas fa-arrow-left"></i> Back to Portfolio
-    </a>
-    <button class="btn btn-primary" onclick="window.print()">
-      <i class="fas fa-download"></i> Download / Print PDF
-    </button>
-  </div>
-
-  <!-- ══════════════════════════════════
-       CV CARD
-  ══════════════════════════════════ -->
-  <div class="cv">
-
-    <!-- Header -->
-    <div class="cv-header">
-      <div class="avatar-wrap">
-        <img src="assets/images/avatar.jpg" alt="Imran Umar" />
-        <div class="dot"></div>
+  <article class="cv-sheet" aria-label="Curriculum Vitae of Umar Imran Bin">
+    <header class="cv-header">
+      <div class="cv-name-row">
+        <h1 class="cv-name">Umar Imran Bin</h1>
       </div>
-      <div class="header-text">
-        <h1>Imran <span>Umar</span></h1>
-        <p class="role">Final-Year Computer Science Student &nbsp;·&nbsp; Keffi, Nigeria</p>
-        <div class="contact-row">
-          <a href="mailto:umarimran274@gmail.com" class="contact-item">
-            <i class="fas fa-envelope"></i> umarimran274@gmail.com
-          </a>
-          <a href="tel:+2349033854686" class="contact-item">
-            <i class="fas fa-phone"></i> +234 903 385 4686
-          </a>
-          <a href="https://www.linkedin.com/in/imran-umar-98405b30a" target="_blank" class="contact-item">
-            <i class="fab fa-linkedin"></i> LinkedIn
-          </a>
-          <a href="https://github.com/Immraf" target="_blank" class="contact-item">
-            <i class="fab fa-github"></i> GitHub
-          </a>
-          <span class="contact-item">
-            <i class="fas fa-map-marker-alt"></i> Keffi, Nasarawa State, Nigeria
+      <p class="cv-headline">Computer Science Graduate | Network Engineering | Cybersecurity | Artificial Intelligence &amp; Machine Learning</p>
+      <p class="cv-location">Keffi, Nasarawa State, Nigeria</p>
+      <nav class="cv-contacts" aria-label="Contact links">
+        <a class="cv-contact-link" href="mailto:umarimran274@gmail.com">umarimran274@gmail.com</a><span class="cv-contact-sep" aria-hidden="true">|</span><a class="cv-contact-link" href="tel:+2349033854686">+234 903 385 4686</a><span class="cv-contact-sep" aria-hidden="true">|</span><a class="cv-contact-link" href="https://linkedin.com/in/umar-imran-98405b30a" target="_blank" rel="noopener noreferrer">linkedin.com/in/umar-imran-98405b30a</a><span class="cv-contact-sep" aria-hidden="true">|</span><a class="cv-contact-link" href="https://github.com/Immraf" target="_blank" rel="noopener noreferrer">github.com/Immraf</a><span class="cv-contact-sep" aria-hidden="true">|</span><a class="cv-contact-link" href="https://portfolio-73ea.vercel.app/" target="_blank" rel="noopener noreferrer">portfolio-73ea.vercel.app</a>
+      </nav>
+    </header>
+
+    <main class="cv-content">
+      <section class="cv-section" id="summary">
+        <h2 class="cv-section-title">Professional Summary</h2>
+        <p class="cv-prose">Computer Science graduate (Class of 2026) with a strong academic foundation in computer networking, cybersecurity, artificial intelligence, and machine learning. Skilled in networking fundamentals—including routing and switching, TCP/IP, and VLAN configuration—alongside Python, SQL, and data analysis. Experienced in technology-focused executive governance, community engagement, digital literacy initiatives, and collaborative software project development. Holds industry training and programme credentials from Huawei, IBM, OPSWAT, atingi/GIZ, Microsoft/IOE, and LEAP Africa, with a focus on building secure, reliable, and practical technology solutions.</p>
+      </section>
+
+      <section class="cv-section" id="education">
+        <h2 class="cv-section-title">Education</h2>
+        
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Bachelor of Science (B.Sc.) in Computer Science &mdash; Second Class Lower Division</h3>
+            <p class="cv-entry-subtitle">Nasarawa State University, Keffi &middot; Faculty of Natural and Applied Sciences</p>
+          </div>
+          <div class="cv-entry-date">Graduated 2026</div>
+        </div>
+        <p class="cv-entry-note"><strong>Core Areas:</strong> Computer Networking, Cybersecurity Fundamentals, Artificial Intelligence &amp; Machine Learning, Database Systems (SQL), Software Engineering, Data Structures &amp; Analysis</p>
+      </article>
+      </section>
+
+      <section class="cv-section" id="competencies">
+        <h2 class="cv-section-title">Core Technical Competencies</h2>
+        <div class="cv-skills-list">
+          
+      <div class="cv-skill-row">
+        <span class="cv-skill-cat">Cybersecurity &amp; IT Protection:</span>
+        <span class="cv-skill-items">Cyber Threat Intelligence · IT Baseline Protection (Advanced IT-Grundschutz) · Critical Infrastructure Protection (CIP) · Security Fundamentals · Security and Risk Awareness</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-cat">Artificial Intelligence &amp; NLP:</span>
+        <span class="cv-skill-items">AI Foundations &amp; Terminology · Machine Learning · Natural Language Processing (NLP) · Scikit-learn · Practical Workplace AI Applications · Responsible AI &amp; Ethics · Fairness, Transparency &amp; Accountability · AI Bias Detection · AI Strategy &amp; Digital Transformation</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-cat">Networking &amp; Infrastructure:</span>
+        <span class="cv-skill-items">Data Communications · Enterprise Networking · Routing and Switching · TCP/IP · VLAN Configuration · Network Architecture Fundamentals</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-cat">Programming, Data &amp; Tools:</span>
+        <span class="cv-skill-items">Python · SQL · Data Analysis · HTML5 · CSS3 · Windows · Microsoft Office</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-cat">Research &amp; Innovation:</span>
+        <span class="cv-skill-items">Research Idea Verification · Research Registration and Tracing · Sustainable Technology Concepts · Evidence-Based Problem Solving</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-cat">Leadership &amp; Community Service:</span>
+        <span class="cv-skill-items">Executive Council Governance · Membership and Welfare Management · Youth Leadership Development · Stakeholder Collaboration · Event Volunteering · Programme Support</span>
+      </div>
+        </div>
+      </section>
+
+      <section class="cv-section" id="projects">
+        <h2 class="cv-section-title">Technical Projects</h2>
+        
+      <article class="cv-project cv-project-featured">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Machine Learning Based Dietary Recommendation and Reminder System for Diabetic Patients Using Random Forest (NutriCare AI)</h3>
+            <p class="cv-project-meta">
+              <a class="cv-inline-link" href="https://github.com/markweb-driod/nutricare-ai" target="_blank" rel="noopener noreferrer">github.com/markweb-driod/nutricare-ai</a>
+              <span class="cv-meta-dot" aria-hidden="true">&middot;</span>
+              <span class="cv-project-status">Collaborative Academic Project</span>
+            </p>
+          </div>
+        </div>
+        <p class="cv-project-summary">Full-stack dietary management platform designed for adults with Type 2 diabetes to address the limitations of generic meal plans.</p>
+        <ul class="cv-list">
+          <li>Combines a deterministic safety screening layer (filtering allergens, renal contraindications, and excessive carbohydrate spikes) with a supervised Random Forest classifier trained using GroupShuffleSplit for meal suitability scoring.</li><li>Integrates structured food composition data (FAO/INFOODS 2019 West African Food Composition Tables and USDA profiles) with scheduled meal reminders supporting snooze workflows and patient/clinician portals.</li><li>Developed collaboratively within a five-member final-year project team; see the linked team repository for full system architecture and implementation modules.</li>
+        </ul>
+        <p class="cv-tech-line"><strong>Technologies:</strong> Python, Scikit-learn, Random Forest, FastAPI, Laravel / PHP, Next.js / TypeScript, PostgreSQL, Docker</p>
+      </article>
+      <article class="cv-project">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">MailSentinel AI — Multi-Account Email Intelligence &amp; Security Platform</h3>
+            <p class="cv-project-meta">
+              <a class="cv-inline-link" href="https://github.com/Immraf/MAILSENTINEL-AI" target="_blank" rel="noopener noreferrer">github.com/Immraf/MAILSENTINEL-AI</a>
+              <span class="cv-meta-dot" aria-hidden="true">&middot;</span>
+              <span class="cv-project-status">Software Project / Repository</span>
+            </p>
+          </div>
+        </div>
+        <p class="cv-project-summary">Unified web platform built to connect and manage multiple authorized Gmail and Outlook/Microsoft 365 accounts from a single interface.</p>
+        <ul class="cv-list">
+          <li>Implements multi-account synchronization, AI-assisted summarization and prioritization, semantic search, deadline/task extraction, and phishing/spam threat-detection workflows.</li><li>Incorporates server-side HTML sanitization (DOMPurify), encryption utilities, OAuth modules, and rate-limiting middleware for safer email processing.</li>
+        </ul>
+        <p class="cv-tech-line"><strong>Technologies:</strong> TypeScript, React 19, Express, Vite, Tailwind CSS, Firebase / Firestore, Google Gemini API, DOMPurify</p>
+      </article>
+      <article class="cv-project">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">ScamShield Nigeria (naija-ai-guardian)</h3>
+            <p class="cv-project-meta">
+              <a class="cv-inline-link" href="https://github.com/Immraf/naija-ai-guardian" target="_blank" rel="noopener noreferrer">github.com/Immraf/naija-ai-guardian</a>
+              <span class="cv-meta-dot" aria-hidden="true">&middot;</span>
+              <span class="cv-project-status">Web Application / Repository</span>
+            </p>
+          </div>
+        </div>
+        <p class="cv-project-summary">Community-oriented web application focused on detecting, reporting, and raising awareness about fraud schemes affecting Nigerians.</p>
+        <ul class="cv-list">
+          <li>Covers phishing, bank impersonation, WhatsApp takeover, POS fraud, and BVN/NIN scam categories through structured reporting workflows.</li><li>Backed by Supabase Row-Level Security (RLS) and Edge Functions for public report intake and administrative staff provisioning.</li>
+        </ul>
+        <p class="cv-tech-line"><strong>Technologies:</strong> TypeScript, React 19, Vite, Tailwind CSS, shadcn/ui, Supabase (Postgres, Auth, Edge Functions)</p>
+      </article>
+      <article class="cv-project">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">HeartCheck — Heart Disease Prediction System</h3>
+            <p class="cv-project-meta">
+              <a class="cv-inline-link" href="https://github.com/Immraf/hearth-disease-app" target="_blank" rel="noopener noreferrer">github.com/Immraf/hearth-disease-app</a>
+              <span class="cv-meta-dot" aria-hidden="true">&middot;</span>
+              <span class="cv-project-status">ML Benchmark Web App / Repository</span>
+            </p>
+          </div>
+        </div>
+        <p class="cv-project-summary">Three-tier Flask web application and machine learning pipeline comparing six classifiers for heart-disease decision-support research.</p>
+        <ul class="cv-list">
+          <li>Evaluates Logistic Regression, k-NN, Decision Tree, Random Forest, SVM, and XGBoost on the 303-row Cleveland benchmark dataset (302 records after deduplication) with cross-validated model selection and preprocessing pipelines.</li><li>Provides user authentication, CSRF protection, prediction history, CSV export, model-performance views, an admin panel, and 11 automated unit tests. Documented strictly as a benchmark decision-support prototype, not a medical device.</li>
+        </ul>
+        <p class="cv-tech-line"><strong>Technologies:</strong> Python, Flask, Scikit-learn, XGBoost, Pandas, NumPy, SQLite, Matplotlib, Docker</p>
+      </article>
+      <article class="cv-project">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Lab Watchdog — Basic SIEM &amp; Log Monitoring Lab</h3>
+            <p class="cv-project-meta">
+              <a class="cv-inline-link" href="https://github.com/Immraf/sentinel-den" target="_blank" rel="noopener noreferrer">github.com/Immraf/sentinel-den</a>
+              <span class="cv-meta-dot" aria-hidden="true">&middot;</span>
+              <span class="cv-project-status">Security Lab Architecture &amp; Companion UI</span>
+            </p>
+          </div>
+        </div>
+        <p class="cv-project-summary">Controlled virtual-lab blueprint and companion web interface for demonstrating security event detection and centralized log monitoring.</p>
+        <ul class="cv-list">
+          <li>Documents an isolated VirtualBox monitoring architecture spanning a Linux SIEM VM, agent-based log collection concepts, authorized lab reconnaissance, and traffic inspection.</li><li>Frames security gap assessment, remediation, and system hardening guidelines strictly for authorized, isolated laboratory environments.</li>
+        </ul>
+        <p class="cv-tech-line"><strong>Technologies:</strong> TypeScript, React, TanStack Start / Router, Tailwind CSS, VirtualBox Lab Design, SIEM Concepts (Wazuh / OpenSearch / Filebeat)</p>
+      </article>
+      </section>
+
+      <section class="cv-section" id="leadership">
+        <h2 class="cv-section-title">Leadership &amp; Formal Appointments</h2>
+        
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Director, Membership &amp; Welfare <span class="cv-role-tag">Formal Appointment</span></h3>
+            <p class="cv-entry-subtitle">FutureProof NSUKites AI &amp; Machine Learning Club &middot; Nasarawa State University, Keffi</p>
+          </div>
+          <div class="cv-entry-date">Appointed 4 June 2026 | Tenure: 2026/2027</div>
+        </div>
+        <ul class="cv-list">
+          <li>Coordinate membership engagement, welfare initiatives, and executive council operations for the club community.</li><li>Collaborate with fellow executives to plan and support student programmes in AI, cybersecurity, research, and digital skills.</li><li>Foster inclusive participation and community development across technical learning initiatives.</li>
+        </ul>
+      </article>
+      </section>
+
+      <section class="cv-section" id="volunteering">
+        <h2 class="cv-section-title">Volunteering &amp; Community Engagement</h2>
+        
+      <article class="cv-entry cv-entry-compact">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Volunteer &mdash; <span class="cv-org-normal">DataIntell Summit 2026</span></h3>
+          </div>
+          <div class="cv-entry-date">12 December 2026</div>
+        </div>
+        <p class="cv-entry-note">Supported event operations and programme coordination during the DataIntell Summit 2026.</p>
+      </article>
+      <article class="cv-entry cv-entry-compact">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Volunteer / Community &amp; Technical Support &mdash; <span class="cv-org-normal">American Spaces Nigeria / Window on America Keffi</span></h3>
+          </div>
+          <div class="cv-entry-date">2024 – 2026 (3 years)</div>
+        </div>
+        <p class="cv-entry-note">Three years supporting community technology, educational, and digital literacy initiatives, technical operations, and programme coordination promoting practical skills development.</p>
+      </article>
+      <article class="cv-entry cv-entry-compact">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Volunteer &mdash; <span class="cv-org-normal">Google Developer Groups (GDG) Keffi</span></h3>
+          </div>
+          <div class="cv-entry-date">Community Engagement</div>
+        </div>
+        <p class="cv-entry-note">Assisted in organizing developer events, workshops, and community networking activities that encourage collaborative technical learning.</p>
+      </article>
+      <article class="cv-entry cv-entry-compact">
+        <div class="cv-entry-head">
+          <div class="cv-entry-main">
+            <h3 class="cv-entry-title">Volunteer &mdash; <span class="cv-org-normal">FutureProof NSUKites AI &amp; ML Club</span></h3>
+          </div>
+          <div class="cv-entry-date">Pre-Appointment &amp; Ongoing Support</div>
+        </div>
+        <p class="cv-entry-note">Contributed volunteer support to peer learning sessions and student-led technology outreach activities.</p>
+      </article>
+      </section>
+
+      <section class="cv-section" id="credentials">
+        <h2 class="cv-section-title">Certifications, Training &amp; Professional Credentials</h2>
+        <ol class="cv-cred-list">
+          
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">1.</span>
+          <span class="cv-cred-body">
+            <strong>DataIntell Summit 2026</strong>
+            <span class="cv-cred-issuer">&mdash; DataIntell Summit</span>
+            <span class="cv-cred-type">[Certificate of Attendance]</span>
           </span>
         </div>
-      </div>
-    </div>
-
-    <!-- Body -->
-    <div class="cv-body">
-
-      <!-- ── MAIN COLUMN ── -->
-      <div class="cv-main">
-
-        <!-- Summary -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-user"></i> Professional Summary</div>
-          <p class="summary-text">
-            Final-year Computer Science undergraduate with practical experience in computer networking,
-            cybersecurity, artificial intelligence, and machine learning. Possesses foundational knowledge
-            of routing and switching, TCP/IP, VLANs, Python, SQL, and web technologies, supported by
-            industry training and certifications from Huawei, IBM, OPSWAT, and other organizations.
-            Experienced in technical leadership, community engagement, and volunteer service through
-            technology-focused organizations. Passionate about designing secure, scalable, and intelligent
-            technology solutions while continuously expanding professional expertise in networking,
-            cybersecurity, and AI.
-          </p>
+        <span class="cv-cred-date">12 December 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">2.</span>
+          <span class="cv-cred-body">
+            <strong>Hands-on Workshop on Checking, Registering and Tracing Research Ideas</strong>
+            <span class="cv-cred-issuer">&mdash; DataIntell Summit 2026</span>
+            <span class="cv-cred-type">[Workshop Attendance]</span>
+          </span>
         </div>
-
-        <!-- Project -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-folder-open"></i> Featured Project</div>
-          <div class="project-card">
-            <div class="project-top">
-              <div class="project-title">
-                Machine Learning Dietary Recommendation System for Diabetic Patients Using Random Forest
-              </div>
-              <div class="project-status"><span></span> Ongoing</div>
-            </div>
-            <p class="project-desc">
-              Developing an intelligent recommendation system that uses the Random Forest machine learning
-              algorithm to generate personalized dietary recommendations for diabetic patients. The system
-              analyzes patient-related information and recommends suitable meal plans to improve dietary
-              management and health outcomes.
-            </p>
-            <div class="tag-row">
-              <span class="tag"><i class="fab fa-python"></i> Python</span>
-              <span class="tag">Machine Learning</span>
-              <span class="tag">Random Forest</span>
-              <span class="tag">Scikit-learn</span>
-              <span class="tag">Data Analysis</span>
-              <span class="tag">SQL</span>
-            </div>
-          </div>
+        <span class="cv-cred-date">12 December 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">3.</span>
+          <span class="cv-cred-body">
+            <strong>Volunteer</strong>
+            <span class="cv-cred-issuer">&mdash; DataIntell Summit 2026</span>
+            <span class="cv-cred-type">[Volunteer Service]</span>
+          </span>
         </div>
-
-        <!-- Leadership -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-crown"></i> Leadership Experience</div>
-          <div class="block">
-            <div class="block-header">
-              <div class="block-title">Director, Membership & Welfare</div>
-              <div class="block-date">2025 – Present</div>
-            </div>
-            <div class="block-sub">FutureProof NSUKites AI & Machine Learning Club</div>
-            <ul class="block-bullets">
-              <li>Coordinate membership engagement and welfare initiatives for the club community.</li>
-              <li>Support executive planning and overall community development strategy.</li>
-              <li>Promote participation in AI, cybersecurity, innovation, research, and digital skills programs.</li>
-              <li>Collaborate with executive council members to organize club activities and events.</li>
-            </ul>
-          </div>
+        <span class="cv-cred-date">12 December 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">4.</span>
+          <span class="cv-cred-body">
+            <strong>Youth Leadership Development Programme</strong>
+            <span class="cv-cred-issuer">&mdash; LEAP Africa / Nigeria Youth Futures Fund</span>
+            <span class="cv-cred-type">[Programme Completion]</span>
+          </span>
         </div>
-
-        <!-- Volunteer -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-hands-helping"></i> Volunteer Experience</div>
-          <div class="block">
-            <div class="block-header">
-              <div class="block-title">Volunteer</div>
-            </div>
-            <div class="block-sub">American Spaces Nigeria</div>
-            <ul class="block-bullets">
-              <li>Supported community technology and educational initiatives.</li>
-              <li>Participated in programs promoting digital literacy and innovation.</li>
-            </ul>
-          </div>
-          <div class="block">
-            <div class="block-header">
-              <div class="block-title">Volunteer</div>
-            </div>
-            <div class="block-sub">Google Developer Groups (GDG)</div>
-            <ul class="block-bullets">
-              <li>Assisted in organizing technology events and developer community activities.</li>
-              <li>Collaborated with volunteers to promote learning and technical networking.</li>
-            </ul>
-          </div>
+        <span class="cv-cred-date">2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">5.</span>
+          <span class="cv-cred-body">
+            <strong>Cyber Threat Intelligence</strong>
+            <span class="cv-cred-issuer">&mdash; atingi / GIZ GmbH</span>
+            <span class="cv-cred-type">[Training Completion]</span>
+          </span>
         </div>
-
-      </div>
-
-      <!-- ── SIDEBAR ── -->
-      <div class="cv-side">
-
-        <!-- Education -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-graduation-cap"></i> Education</div>
-          <div class="edu-block">
-            <div class="edu-degree">B.Sc. Computer Science</div>
-            <div class="edu-school">Nasarawa State University, Keffi<br>Faculty of Natural & Applied Sciences</div>
-            <div class="edu-meta">
-              <span class="edu-badge">Expected 2026</span>
-              <span class="edu-badge">400 Level</span>
-              <span class="edu-badge">CGPA 3.14/5</span>
-            </div>
-          </div>
+        <span class="cv-cred-date">22 July 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">6.</span>
+          <span class="cv-cred-body">
+            <strong>IOE–Microsoft AI Fluency Training (Six Modules)</strong>
+            <span class="cv-cred-issuer">&mdash; IOE / Microsoft</span>
+            <span class="cv-cred-type">[Training Completion]</span>
+          </span>
         </div>
-
-        <!-- Technical Skills -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-code"></i> Technical Skills</div>
-
-          <div class="skill-group">
-            <div class="skill-group-title">Networking</div>
-            <div class="skill-item">
-              <div class="skill-label"><span>Routing & Switching</span><span>85%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-label"><span>TCP/IP</span><span>85%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-label"><span>VLAN Configuration</span><span>80%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <div class="skill-group-title">Programming & AI/ML</div>
-            <div class="skill-item">
-              <div class="skill-label"><span>Python</span><span>75%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-label"><span>SQL</span><span>70%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-label"><span>Machine Learning</span><span>72%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <div class="skill-group-title">Web & Tools</div>
-            <div class="pill-group">
-              <span class="pill">HTML5</span>
-              <span class="pill">CSS3</span>
-              <span class="pill">Scikit-learn</span>
-              <span class="pill">MS Office</span>
-              <span class="pill">Windows</span>
-            </div>
-          </div>
+        <span class="cv-cred-date">21 July 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">7.</span>
+          <span class="cv-cred-body">
+            <strong>AI in Practice: Natural Language Processing</strong>
+            <span class="cv-cred-issuer">&mdash; atingi / FAIR FORWARD</span>
+            <span class="cv-cred-type">[Training Completion]</span>
+          </span>
         </div>
-
-        <!-- Career Interests -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-bullseye"></i> Career Interests</div>
-          <div class="pill-group">
-            <span class="pill">🔐 Cybersecurity</span>
-            <span class="pill">📡 Networking</span>
-            <span class="pill">🧠 AI / ML</span>
-            <span class="pill">🖥️ IT Support</span>
-            <span class="pill">📊 Data Analysis</span>
-          </div>
+        <span class="cv-cred-date">17 July 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">8.</span>
+          <span class="cv-cred-body">
+            <strong>Advanced IT-Grundschutz</strong>
+            <span class="cv-cred-issuer">&mdash; atingi / GIZ GmbH</span>
+            <span class="cv-cred-type">[Training Completion]</span>
+          </span>
         </div>
-
-        <!-- Certifications -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-certificate"></i> Certifications</div>
-          <ul class="cert-list">
-            <li><i class="fas fa-check-circle"></i> Huawei HCIA-Datacom V1.0 Training</li>
-            <li><i class="fas fa-check-circle"></i> Huawei HCIA-DATACOM Course Completion</li>
-            <li><i class="fas fa-check-circle"></i> IBM Digital Skills – Intro to Data Science</li>
-            <li><i class="fas fa-check-circle"></i> IBM Digital Skills Interactive Workshop</li>
-            <li><i class="fas fa-check-circle"></i> OPSWAT Academy – ICIP Certification</li>
-            <li><i class="fas fa-check-circle"></i> Digital Skills – Employability in Africa</li>
-            <li><i class="fas fa-check-circle"></i> WDSF AI – Design & Accountability</li>
-            <li><i class="fas fa-check-circle"></i> DataIntell Summit 2025 – AI Fintech Bias</li>
-          </ul>
+        <span class="cv-cred-date">9 July 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">9.</span>
+          <span class="cv-cred-body">
+            <strong>Sustainable Tech</strong>
+            <span class="cv-cred-issuer">&mdash; LEAP Africa / Microsoft / Wootlab Foundation</span>
+            <span class="cv-cred-type">[Programme Completion]</span>
+          </span>
         </div>
-
-        <!-- Strengths -->
-        <div class="section">
-          <div class="sec-title"><i class="fas fa-star"></i> Strengths</div>
-          <div class="strength-wrap">
-            <span class="strength-pill">Problem Solving</span>
-            <span class="strength-pill">Leadership</span>
-            <span class="strength-pill">Teamwork</span>
-            <span class="strength-pill">Adaptability</span>
-            <span class="strength-pill">Communication</span>
-            <span class="strength-pill">Continuous Learning</span>
-          </div>
+        <span class="cv-cred-date">8 July 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">10.</span>
+          <span class="cv-cred-body">
+            <strong>Introduction to Critical Infrastructure Protection (ICIP)</strong>
+            <span class="cv-cred-issuer">&mdash; OPSWAT Academy</span>
+            <span class="cv-cred-type">[Training Completion]</span>
+          </span>
         </div>
+        <span class="cv-cred-date">29 June 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">11.</span>
+          <span class="cv-cred-body">
+            <strong>Cyber Security</strong>
+            <span class="cv-cred-issuer">&mdash; 3MTT Initiative / NITDA / FMCIDE</span>
+            <span class="cv-cred-type">[Training Completion]</span>
+          </span>
+        </div>
+        <span class="cv-cred-date">5 June 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">12.</span>
+          <span class="cv-cred-body">
+            <strong>Director, Membership &amp; Welfare</strong>
+            <span class="cv-cred-issuer">&mdash; FutureProof NSUKites AI &amp; ML Club</span>
+            <span class="cv-cred-type">[Letter of Appointment]</span>
+          </span>
+        </div>
+        <span class="cv-cred-date">4 June 2026</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">13.</span>
+          <span class="cv-cred-body">
+            <strong>Interactive Workshop on Bias Detection in AI-Powered Fintech Systems</strong>
+            <span class="cv-cred-issuer">&mdash; DataIntell Summit 2025</span>
+            <span class="cv-cred-type">[Workshop Participation]</span>
+          </span>
+        </div>
+        <span class="cv-cred-date">14 December 2025</span>
+      </li>
+      <li class="cv-cred-item">
+        <div class="cv-cred-left">
+          <span class="cv-cred-num">14.</span>
+          <span class="cv-cred-body">
+            <strong>HCIA-DATACOM</strong>
+            <span class="cv-cred-issuer">&mdash; Huawei ICT Academy</span>
+            <span class="cv-cred-type">[Training Completion]</span>
+          </span>
+        </div>
+        <span class="cv-cred-date">11 November 2025</span>
+      </li>
+        </ol>
+        <p class="cv-cred-footnote">
+          Credential distinctions (training completion, attendance, participation, volunteer service, and formal appointment) are preserved accurately as issued.
+        </p>
+      </section>
 
-      </div>
-    </div>
-  </div>
+      <section class="cv-section cv-section-last" id="interests">
+        <h2 class="cv-section-title">Research &amp; Professional Interests</h2>
+        <p class="cv-prose cv-interests">Computer Networking and Infrastructure &nbsp;&middot;&nbsp; Cybersecurity and Critical Infrastructure Protection &nbsp;&middot;&nbsp; Artificial Intelligence and Machine Learning &nbsp;&middot;&nbsp; Natural Language Processing &nbsp;&middot;&nbsp; Responsible AI &nbsp;&middot;&nbsp; Research and Technology Innovation &nbsp;&middot;&nbsp; Digital Transformation</p>
+      </section>
+    </main>
 
+    <footer class="cv-doc-footer">
+      <span>Umar Imran Bin &mdash; Curriculum Vitae</span>
+      <span>Updated December 2026</span>
+    </footer>
+  </article>
 </body>
 </html>

@@ -1,0 +1,599 @@
+/* ══════════════════════════════════════════════════════════════
+   Umar Imran Bin — Standalone Photograph-Free ATS-Friendly CV
+   Palette: White canvas · Deep Navy (#0b2545) · Cyan accent (#0891b2)
+   Layout:  Single-column, crisp two-page A4 print target
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --navy: #0b2545;
+  --navy-mid: #163b66;
+  --cyan: #0891b2;
+  --cyan-dark: #0e7490;
+  --cyan-tint: #f0f9ff;
+  --border: #d8e2ec;
+  --border-light: #e7eef4;
+  --text: #1f2933;
+  --text-muted: #52606d;
+  --surface: #ffffff;
+  --page-bg: #eef2f6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Liberation Sans", "DejaVu Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.42;
+  color: var(--text);
+  background: var(--page-bg);
+  padding: 28px 16px 48px;
+}
+
+/* ── Preview-only toolbar (excluded from PDF & print) ── */
+.preview-toolbar {
+  max-width: 210mm;
+  margin: 0 auto 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(11, 37, 69, 0.06);
+}
+
+.toolbar-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toolbar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.toolbar-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.toolbar-btn-primary {
+  background: var(--cyan);
+  color: #ffffff;
+}
+
+.toolbar-btn-primary:hover {
+  background: var(--cyan-dark);
+}
+
+.toolbar-btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.toolbar-btn-navy:hover {
+  background: var(--navy-mid);
+}
+
+.toolbar-btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+.toolbar-btn-outline:hover {
+  background: #f8fafc;
+  border-color: #bcccdc;
+}
+
+/* ── Document sheet (A4 width on desktop) ── */
+.cv-sheet {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 15mm 15mm 12mm;
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
+}
+
+/* ── Header (strictly text-only, NO photo) ── */
+.cv-header {
+  border-top: 4px solid var(--navy);
+  border-bottom: 1.5px solid var(--cyan);
+  padding: 8px 0 8px;
+  margin-bottom: 9px;
+}
+
+.cv-name {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+  line-height: 1.12;
+}
+
+.cv-headline {
+  margin-top: 2px;
+  font-size: 9.2pt;
+  font-weight: 600;
+  color: var(--cyan-dark);
+  line-height: 1.28;
+}
+
+.cv-location {
+  margin-top: 1.5px;
+  font-size: 8.3pt;
+  color: var(--text-muted);
+}
+
+.cv-contacts {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  font-size: 8pt;
+}
+
+.cv-contact-link {
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 0.5px solid transparent;
+}
+
+.cv-contact-link:hover {
+  color: var(--cyan-dark);
+  border-bottom-color: var(--cyan);
+}
+
+.cv-contact-sep {
+  color: #9fb3c8;
+  font-size: 7.8pt;
+}
+
+/* ── Sections ── */
+.cv-section {
+  margin-bottom: 8.5px;
+}
+
+.cv-section-last {
+  margin-bottom: 4px;
+}
+
+.cv-section-title {
+  font-size: 8.9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  border-bottom: 1.25px solid var(--cyan);
+  padding-bottom: 1.5px;
+  margin-bottom: 4.5px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.cv-prose {
+  font-size: 8.4pt;
+  line-height: 1.38;
+  color: var(--text);
+  text-align: left;
+}
+
+/* ── Entries (Education, Leadership, Volunteering) ── */
+.cv-entry {
+  margin-bottom: 5px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+.cv-entry-compact {
+  margin-bottom: 3.5px;
+}
+
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cv-entry-main {
+  min-width: 0;
+}
+
+.cv-entry-title {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.cv-org-normal {
+  font-weight: 600;
+  color: var(--cyan-dark);
+}
+
+.cv-role-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0.5px 5px;
+  font-size: 6.7pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cyan-dark);
+  background: var(--cyan-tint);
+  border: 0.75px solid #bae6fd;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.cv-entry-subtitle {
+  font-size: 8.1pt;
+  font-weight: 600;
+  color: var(--cyan-dark);
+  margin-top: 1px;
+}
+
+.cv-entry-date {
+  font-size: 7.7pt;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cv-entry-note {
+  margin-top: 1.5px;
+  font-size: 8pt;
+  line-height: 1.32;
+  color: var(--text);
+}
+
+/* ── Bullet lists ── */
+.cv-list {
+  margin: 2px 0 0 14px;
+  padding: 0;
+}
+
+.cv-list li {
+  font-size: 8pt;
+  line-height: 1.32;
+  color: var(--text);
+  margin-bottom: 1.2px;
+}
+
+.cv-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Skills (category rows, zero bars/percentages) ── */
+.cv-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+
+.cv-skill-row {
+  font-size: 8.1pt;
+  line-height: 1.32;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-skill-cat {
+  font-weight: 700;
+  color: var(--navy);
+  margin-right: 4px;
+}
+
+.cv-skill-items {
+  color: var(--text);
+}
+
+/* ── Projects ── */
+.cv-project {
+  margin-bottom: 6px;
+  padding: 0 0 5px 8px;
+  border-left: 2px solid var(--border);
+  border-bottom: 0.75px solid var(--border-light);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-project-featured {
+  border-left: 2.5px solid var(--cyan);
+}
+
+.cv-project:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cv-project-meta {
+  font-size: 7.7pt;
+  color: var(--text-muted);
+  margin-top: 0.5px;
+  line-height: 1.26;
+}
+
+.cv-inline-link {
+  color: var(--cyan-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cv-inline-link:hover {
+  text-decoration: underline;
+}
+
+.cv-meta-dot {
+  margin: 0 4px;
+  color: #9fb3c8;
+}
+
+.cv-project-status {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.cv-project-summary {
+  margin-top: 2px;
+  font-size: 8pt;
+  line-height: 1.32;
+  color: var(--text);
+}
+
+.cv-tech-line {
+  margin-top: 2px;
+  font-size: 7.65pt;
+  line-height: 1.28;
+  color: var(--text-muted);
+}
+
+.cv-tech-line strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ── Consolidated 14 Credentials ── */
+.cv-cred-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8px;
+}
+
+.cv-cred-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 7.7pt;
+  line-height: 1.28;
+  padding: 1px 0;
+  border-bottom: 0.5px dotted #e2e8f0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-cred-item:last-child {
+  border-bottom: none;
+}
+
+.cv-cred-left {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cv-cred-num {
+  color: var(--cyan-dark);
+  font-weight: 700;
+  font-size: 7.5pt;
+  min-width: 14px;
+  flex-shrink: 0;
+}
+
+.cv-cred-body strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.cv-cred-issuer {
+  color: var(--text);
+}
+
+.cv-cred-type {
+  color: var(--cyan-dark);
+  font-size: 7.2pt;
+  font-weight: 600;
+  margin-left: 3px;
+  white-space: nowrap;
+}
+
+.cv-cred-date {
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cv-cred-footnote {
+  margin-top: 3px;
+  font-size: 7.2pt;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Interests ── */
+.cv-interests {
+  color: var(--navy);
+  font-weight: 500;
+  font-size: 8.1pt;
+}
+
+/* ── Document footer ── */
+.cv-doc-footer {
+  margin-top: 7px;
+  padding-top: 4px;
+  border-top: 0.75px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.2pt;
+  color: var(--text-muted);
+}
+
+/* ── Dedicated PDF / Print mode ── */
+body.pdf-export-mode {
+  background: #ffffff;
+  padding: 0;
+}
+
+body.pdf-export-mode .cv-sheet {
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 11.5mm 9.5mm 11.5mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .preview-toolbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .cv-contact-link,
+  .cv-inline-link {
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .cv-inline-link {
+    color: var(--cyan-dark);
+  }
+}
+
+/* ── Mobile Responsive Preview ── */
+@media (max-width: 680px) {
+  body {
+    padding: 12px 10px 32px;
+  }
+
+  .preview-toolbar {
+    padding: 12px;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+  }
+
+  .toolbar-btn {
+    flex: 1 1 auto;
+  }
+
+  .cv-sheet {
+    padding: 20px 16px 18px;
+  }
+
+  .cv-name {
+    font-size: 18pt;
+  }
+
+  .cv-entry-head,
+  .cv-cred-item {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cv-entry-date,
+  .cv-cred-date {
+    white-space: normal;
+  }
+
+  .cv-cred-type {
+    display: inline-block;
+    margin-left: 0;
+  }
+
+  .cv-doc-footer {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

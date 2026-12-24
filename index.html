@@ -1,1215 +1,748 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Umar Imran Bin | Computer Science Student</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
-
-    * { font-family: 'Inter', sans-serif; }
-    code, .mono { font-family: 'Fira Code', monospace; }
-
-    .hero-bg {
-      background: linear-gradient(135deg, #020c1b 0%, #0a2540 50%, #0d3060 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(6,182,212,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6,182,212,0.05) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-    .hero-bg::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(ellipse at center, rgba(6,182,212,0.08) 0%, transparent 60%);
-      animation: pulse-glow 6s ease-in-out infinite;
-    }
-
-    @keyframes pulse-glow {
-      0%, 100% { opacity: 0.5; transform: scale(1); }
-      50%       { opacity: 1;   transform: scale(1.05); }
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50%       { transform: translateY(-10px); }
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0; }
-    }
-    @keyframes fillBar {
-      to { width: var(--target-width); }
-    }
-
-    .fade-in-up  { animation: fadeInUp 0.8s ease forwards; }
-    .float-anim  { animation: float 4s ease-in-out infinite; }
-
-    .cursor-blink::after {
-      content: '|';
-      animation: blink 1s infinite;
-      color: #06b6d4;
-    }
-
-    .card-hover {
-      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      border: 1px solid transparent;
-    }
-    .card-hover:hover {
-      transform: translateY(-8px);
-      border-color: rgba(6,182,212,0.3);
-      box-shadow: 0 25px 50px -12px rgba(6,182,212,0.15), 0 0 0 1px rgba(6,182,212,0.1);
-    }
-
-    .nav-link { position: relative; padding-bottom: 2px; }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -2px; left: 0;
-      width: 0; height: 2px;
-      background: #06b6d4;
-      transition: width 0.3s ease;
-    }
-    .nav-link:hover::after { width: 100%; }
-
-    .skill-bar  { height: 4px; background: rgba(6,182,212,0.15); border-radius: 4px; overflow: hidden; }
-    .skill-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #06b6d4, #0ea5e9);
-      border-radius: 4px;
-      animation: fillBar 1.5s ease forwards;
-      width: 0%;
-    }
-
-    .timeline-item { position: relative; padding-left: 2rem; }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 8px;
-      width: 12px; height: 12px;
-      background: #06b6d4;
-      border-radius: 50%;
-      box-shadow: 0 0 10px rgba(6,182,212,0.5);
-    }
-    .timeline-item::after {
-      content: '';
-      position: absolute;
-      left: 5px; top: 20px;
-      width: 2px;
-      height: calc(100% + 1.5rem);
-      background: linear-gradient(to bottom, rgba(6,182,212,0.4), transparent);
-    }
-    .timeline-item:last-child::after { display: none; }
-
-    .cert-card {
-      background: linear-gradient(135deg, #1a2535, #1e2d45);
-      border: 1px solid rgba(6,182,212,0.15);
-      transition: all 0.3s ease;
-    }
-    .cert-card:hover {
-      border-color: rgba(6,182,212,0.5);
-      background: linear-gradient(135deg, #1e2d45, #1a3a5c);
-      box-shadow: 0 10px 30px rgba(6,182,212,0.1);
-    }
-
-    .section-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(6,182,212,0.4), transparent);
-    }
-
-    .glow-text { text-shadow: 0 0 30px rgba(6,182,212,0.4); }
-
-    .contact-card {
-      background: linear-gradient(135deg, #111827, #1a2535);
-      border: 1px solid rgba(6,182,212,0.1);
-      transition: all 0.3s ease;
-    }
-    .contact-card:hover {
-      border-color: rgba(6,182,212,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 15px 30px rgba(6,182,212,0.1);
-    }
-
-    .mobile-menu { display: none; }
-    .mobile-menu.active { display: flex; }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #020c1b; }
-    ::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 3px; }
-
-    .scroll-indicator {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #06b6d4, #0ea5e9);
-      z-index: 100;
-      transition: width 0.1s;
-    }
-
-    /* image card zoom on hover */
-    .img-card img { transition: transform 0.5s ease, opacity 0.3s ease; }
-    .img-card:hover img { transform: scale(1.07); opacity: 0.8; }
-  </style>
+  <meta name="description" content="Umar Imran Bin — Computer Science graduate specializing in Network Engineering, Cybersecurity, Artificial Intelligence, and Machine Learning. Download the latest ATS-friendly CV.">
+  <title>Umar Imran Bin — Computer Science Graduate | Networking, Cybersecurity &amp; AI/ML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
 </head>
-<body class="bg-gray-950 text-gray-200 font-sans">
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Scroll Progress -->
-  <div class="scroll-indicator" id="scrollIndicator"></div>
+  <!-- ── Navigation ── -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Umar Imran Bin — Home">
+        <span class="brand-mark" aria-hidden="true">UIB</span>
+        <span>Umar Imran Bin</span>
+      </a>
 
-  <!-- ═══════════════════════════════════════════
-       NAVBAR
-  ═══════════════════════════════════════════ -->
-  <nav class="bg-gray-900/95 backdrop-blur-md border-b border-gray-800/50 sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center">
-          <span class="text-cyan-400 font-bold text-sm">IU</span>
-        </div>
-        <span class="text-xl font-bold text-white">Imran <span class="text-cyan-400">Umar</span></span>
-      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#competencies">Competencies</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-      <div class="hidden md:flex space-x-8 text-sm font-medium">
-        <a href="#about"          class="nav-link hover:text-cyan-400 transition text-gray-300">About</a>
-        <a href="#skills"         class="nav-link hover:text-cyan-400 transition text-gray-300">Skills</a>
-        <a href="#projects"       class="nav-link hover:text-cyan-400 transition text-gray-300">Projects</a>
-        <a href="#experience"     class="nav-link hover:text-cyan-400 transition text-gray-300">Experience</a>
-        <a href="#certifications" class="nav-link hover:text-cyan-400 transition text-gray-300">Certifications</a>
-        <a href="#contact"        class="nav-link hover:text-cyan-400 transition text-gray-300">Contact</a>
-      </div>
-
-      <div class="flex items-center gap-4">
-        <a href="cv.html" target=""
-           class="hidden md:flex bg-cyan-500 hover:bg-cyan-400 text-black font-semibold px-5 py-2 rounded-lg text-sm transition items-center gap-2">
-          <i class="fas fa-download text-xs"></i> Download CV
+      <div class="nav-actions">
+        <a href="Umar_Imran_Bin_CV.pdf" download="Umar_Imran_Bin_CV.pdf" class="btn btn-cyan btn-sm">
+          Download CV
         </a>
-        <button id="menuToggle" class="md:hidden text-gray-300 hover:text-cyan-400 transition" aria-label="Toggle menu">
-          <i class="fas fa-bars text-xl" id="menuIcon"></i>
+        <button
+          type="button"
+          id="menuToggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="mobile-menu md:hidden flex-col bg-gray-900 border-t border-gray-800 px-6 py-4 space-y-4 text-sm font-medium">
-      <a href="#about"          class="hover:text-cyan-400 transition text-gray-300 block" onclick="closeMobileMenu()">About</a>
-      <a href="#skills"         class="hover:text-cyan-400 transition text-gray-300 block" onclick="closeMobileMenu()">Skills</a>
-      <a href="#projects"       class="hover:text-cyan-400 transition text-gray-300 block" onclick="closeMobileMenu()">Projects</a>
-      <a href="#experience"     class="hover:text-cyan-400 transition text-gray-300 block" onclick="closeMobileMenu()">Experience</a>
-      <a href="#certifications" class="hover:text-cyan-400 transition text-gray-300 block" onclick="closeMobileMenu()">Certifications</a>
-      <a href="#contact"        class="hover:text-cyan-400 transition text-gray-300 block" onclick="closeMobileMenu()">Contact</a>
-      <a href="cv.html" target="_blank"
-         class="bg-cyan-500 text-black font-semibold px-5 py-2 rounded-lg text-sm transition text-center block">
-        Download CV
-      </a>
-    </div>
-  </nav>
-
-  <!-- ═══════════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════════ -->
-  <section class="hero-bg min-h-screen flex items-center py-20">
-    <div class="max-w-6xl mx-auto px-6 relative z-10 w-full">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-
-        <!-- Left -->
-        <div class="fade-in-up">
-          <div class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-2 mb-8">
-            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-            <span class="text-cyan-300 text-sm font-medium">Available for opportunities</span>
-          </div>
-
-          <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight">
-            <span class="text-white">Umar</span>
-            <span class="text-cyan-400 glow-text"> Imran Bin</span>
-          </h1>
-
-          <div class="text-xl md:text-2xl text-gray-300 font-medium mb-6 h-8">
-            <span class="mono text-cyan-300 cursor-blink" id="typedText"></span>
-          </div>
-
-          <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-lg">
-            Final-year Computer Science student passionate about
-            <span class="text-cyan-300 font-medium">Networking</span>,
-            <span class="text-cyan-300 font-medium">Cybersecurity</span>, and
-            <span class="text-cyan-300 font-medium">AI/ML</span> —
-            building secure, intelligent, and scalable technology solutions.
-          </p>
-
-          <div class="flex flex-wrap gap-4 mb-12">
-            <a href="#contact"
-               class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-8 py-3.5 rounded-xl flex items-center gap-2 transition shadow-lg shadow-cyan-500/25">
-              <i class="fas fa-paper-plane text-sm"></i> Get In Touch
-            </a>
-            <a href="https://github.com/Immraf" target="_blank"
-               class="border border-gray-600 hover:border-cyan-400 hover:text-cyan-400 px-8 py-3.5 rounded-xl font-semibold flex items-center gap-2 transition">
-              <i class="fab fa-github"></i> View GitHub
-            </a>
-            <a href="#projects"
-               class="border border-gray-600 hover:border-cyan-400 hover:text-cyan-400 px-8 py-3.5 rounded-xl font-semibold flex items-center gap-2 transition">
-              <i class="fas fa-folder-open text-sm"></i> My Work
-            </a>
-          </div>
-
-          <div class="flex flex-wrap gap-6 text-sm text-gray-400">
-            <span class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-cyan-400"></i> Keffi, Nasarawa, Nigeria</span>
-            <span class="flex items-center gap-2"><i class="fas fa-graduation-cap text-cyan-400"></i> B.Sc. Computer Science</span>
-            <span class="flex items-center gap-2"><i class="fas fa-star text-cyan-400"></i> CGPA: 3.14 / 5.00</span>
-          </div>
-        </div>
-
-        <!-- Right — floating card -->
-        <div class="hidden lg:flex justify-center">
-          <div class="float-anim relative">
-            <div class="w-80 bg-gray-900/80 backdrop-blur-md rounded-3xl p-8 border border-cyan-500/20 shadow-2xl">
-              <!-- Avatar Image -->
-<div class="relative mx-auto mb-6 w-24 h-24">
-  <img
-    src="assets/images/avatar.jpg"
-    alt="Umar Imran Bin"
-    class="w-24 h-24 rounded-2xl object-cover object-top shadow-lg shadow-cyan-500/30 border-2 border-cyan-500/40"
-  />
-  <!-- Online indicator -->
-  <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 border-2 border-gray-900 rounded-full"></span>
-</div>
-<h3 class="text-center text-white font-bold text-lg mb-1">Umar Imran Bin</h3>
-<p class="text-center text-cyan-400 text-sm mb-6">CS Student · Keffi, Nigeria</p>
-              <div class="space-y-4">
-                <div>
-                  <div class="flex justify-between text-xs mb-1"><span class="text-gray-400">Networking</span><span class="text-cyan-400">85%</span></div>
-                  <div class="skill-bar"><div class="skill-fill" style="--target-width:85%"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1"><span class="text-gray-400">Cybersecurity</span><span class="text-cyan-400">80%</span></div>
-                  <div class="skill-bar"><div class="skill-fill" style="--target-width:80%"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1"><span class="text-gray-400">Python / AI & ML</span><span class="text-cyan-400">75%</span></div>
-                  <div class="skill-bar"><div class="skill-fill" style="--target-width:75%"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1"><span class="text-gray-400">Web Technologies</span><span class="text-cyan-400">70%</span></div>
-                  <div class="skill-bar"><div class="skill-fill" style="--target-width:70%"></div></div>
-                </div>
-              </div>
-              <div class="mt-6 flex items-center justify-center gap-2 bg-cyan-500/10 rounded-xl py-3">
-                <i class="fas fa-certificate text-cyan-400"></i>
-                <span class="text-sm text-cyan-300 font-medium">8 Industry Certifications</span>
-              </div>
-            </div>
-            <div class="absolute -top-4 -right-6 bg-gray-800 border border-cyan-500/30 rounded-2xl px-4 py-2 shadow-lg">
-              <span class="text-xs text-cyan-300 font-medium">🎓 Final Year 2026</span>
-            </div>
-            <div class="absolute -bottom-4 -left-6 bg-gray-800 border border-green-500/30 rounded-2xl px-4 py-2 shadow-lg">
-              <span class="text-xs text-green-300 font-medium">🟢 Open to Work</span>
-            </div>
-          </div>
-        </div>
-
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#competencies">Competencies</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#cv">Curriculum Vitae</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-actions">
+        <a href="Umar_Imran_Bin_CV.pdf" download="Umar_Imran_Bin_CV.pdf" class="btn btn-cyan">
+          Download CV (PDF)
+        </a>
+        <a href="cv.html" class="btn btn-outline">Preview CV</a>
+        <a href="mailto:umarimran274@gmail.com" class="btn btn-navy">Email Me</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <div class="section-divider"></div>
-
-  <!-- ═══════════════════════════════════════════
-       ABOUT
-  ═══════════════════════════════════════════ -->
-  <section id="about" class="py-24 bg-gray-900">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
+  <main id="main-content">
+    <!-- ── Hero (Profile photograph is displayed here only, never in the CV PDF) ── -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
         <div>
-          <div class="text-cyan-400 mono text-sm mb-3">// professional_summary</div>
-          <h2 class="text-4xl font-bold text-white mb-8">About <span class="text-cyan-400">Me</span></h2>
-          <p class="text-gray-300 text-lg leading-relaxed mb-6">
-            Final-year Computer Science undergraduate at
-            <span class="text-cyan-300 font-medium">Nasarawa State University, Keffi</span>
-            with practical experience in computer networking, cybersecurity, artificial intelligence, and machine learning.
+          <p class="hero-eyebrow">Computer Science Graduate &middot; Class of 2026</p>
+          <h1>Umar Imran Bin</h1>
+          <p class="hero-role">Computer Science Graduate | Network Engineering | Cybersecurity | Artificial Intelligence &amp; Machine Learning</p>
+          <p class="hero-summary">
+            B.Sc. Computer Science graduate from Nasarawa State University, Keffi, with practical foundations in
+            routing and switching, TCP/IP, cybersecurity, and machine learning. Passionate about building secure,
+            dependable, and human-centered technology solutions.
           </p>
-          <p class="text-gray-400 leading-relaxed mb-8">
-            Strong foundational knowledge of routing and switching, TCP/IP, VLANs, Python, SQL, and web technologies,
-            backed by certifications from Huawei, IBM, OPSWAT, and other organizations. Experienced in technical leadership
-            and community engagement through technology-focused organizations. Passionate about designing secure, scalable,
-            and intelligent technology solutions.
+
+          <div class="hero-cta-row">
+            <a href="Umar_Imran_Bin_CV.pdf" download="Umar_Imran_Bin_CV.pdf" class="btn btn-cyan btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download CV (PDF)
+            </a>
+            <a href="cv.html" class="btn btn-outline-light btn-lg">Preview CV</a>
+            <a href="mailto:umarimran274@gmail.com" class="btn btn-outline-light btn-lg">Email Me</a>
+          </div>
+
+          <div class="hero-meta-row">
+            <span>Keffi, Nasarawa State, Nigeria</span>
+            <a class="hero-meta-link" href="https://linkedin.com/in/umar-imran-98405b30a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="hero-meta-link" href="https://github.com/Immraf" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="hero-meta-link" href="mailto:umarimran274@gmail.com">umarimran274@gmail.com</a>
+          </div>
+        </div>
+
+        <aside class="portrait-card" aria-label="Profile photograph">
+          <div class="portrait-frame">
+            <img src="assets/images/avatar.jpg" alt="Portrait of Umar Imran Bin">
+          </div>
+          <div class="portrait-caption">
+            <p class="portrait-name">Umar Imran Bin</p>
+            <p class="portrait-detail">B.Sc. Computer Science &middot; Second Class Lower Division</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── About & Academic Profile ── -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">About</p>
+          <h2 class="section-title">Grounded in networking, security, and applied AI</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-prose">
+            <p>Computer Science graduate (Class of 2026) with a strong academic foundation in computer networking, cybersecurity, artificial intelligence, and machine learning. Skilled in networking fundamentals—including routing and switching, TCP/IP, and VLAN configuration—alongside Python, SQL, and data analysis. Experienced in technology-focused executive governance, community engagement, digital literacy initiatives, and collaborative software project development. Holds industry training and programme credentials from Huawei, IBM, OPSWAT, atingi/GIZ, Microsoft/IOE, and LEAP Africa, with a focus on building secure, reliable, and practical technology solutions.</p>
+            <p>
+              Alongside technical study and project engineering, I have spent three years (2024&ndash;2026) contributing
+              to community technology and digital literacy programmes through American Spaces Nigeria / Window on America
+              Keffi, and currently serve as Director, Membership &amp; Welfare for the FutureProof NSUKites AI &amp;
+              Machine Learning Club (2026/2027 tenure).
+            </p>
+          </div>
+
+          <dl class="facts-panel" aria-label="Academic and professional summary">
+            <div class="facts-row">
+              <dt class="facts-label">Degree</dt>
+              <dd class="facts-value">B.Sc. Computer Science (Second Class Lower)</dd>
+            </div>
+            <div class="facts-row">
+              <dt class="facts-label">Institution</dt>
+              <dd class="facts-value">Nasarawa State University, Keffi</dd>
+            </div>
+            <div class="facts-row">
+              <dt class="facts-label">Graduation</dt>
+              <dd class="facts-value">Class of 2026</dd>
+            </div>
+            <div class="facts-row">
+              <dt class="facts-label">Experience</dt>
+              <dd class="facts-value">Window on America Keffi (2024&ndash;2026, 3 yrs)</dd>
+            </div>
+            <div class="facts-row">
+              <dt class="facts-label">Credentials</dt>
+              <dd class="facts-value">14 consolidated entries</dd>
+            </div>
+            <div class="facts-row">
+              <dt class="facts-label">Location</dt>
+              <dd class="facts-value">Keffi, Nasarawa State, Nigeria</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Competencies ── -->
+    <section class="section section-surface" id="competencies">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Core Competencies</p>
+          <h2 class="section-title">Structured technical and leadership capabilities</h2>
+          <p class="section-subtitle">
+            Organized by discipline without arbitrary proficiency percentages &mdash; aligned directly with my CV.
           </p>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="bg-gray-800/60 rounded-2xl p-5 border border-gray-700/50">
-              <i class="fas fa-university text-cyan-400 text-xl mb-3 block"></i>
-              <p class="text-white font-semibold text-sm">NSUK, Keffi</p>
-              <p class="text-gray-500 text-xs">Computer Science</p>
-            </div>
-            <div class="bg-gray-800/60 rounded-2xl p-5 border border-gray-700/50">
-              <i class="fas fa-calendar-alt text-cyan-400 text-xl mb-3 block"></i>
-              <p class="text-white font-semibold text-sm">Expected 2026</p>
-              <p class="text-gray-500 text-xs">400 Level · CGPA 3.14/5</p>
-            </div>
-            <div class="bg-gray-800/60 rounded-2xl p-5 border border-gray-700/50">
-              <i class="fas fa-certificate text-cyan-400 text-xl mb-3 block"></i>
-              <p class="text-white font-semibold text-sm">8 Certifications</p>
-              <p class="text-gray-500 text-xs">Huawei · IBM · OPSWAT</p>
-            </div>
-            <div class="bg-gray-800/60 rounded-2xl p-5 border border-gray-700/50">
-              <i class="fas fa-map-marker-alt text-cyan-400 text-xl mb-3 block"></i>
-              <p class="text-white font-semibold text-sm">Keffi, Nigeria</p>
-              <p class="text-gray-500 text-xs">Nasarawa State</p>
-            </div>
-          </div>
-        </div>
+        </header>
 
-        <div>
-          <div class="text-cyan-400 mono text-sm mb-3">// career_interests</div>
-          <h3 class="text-2xl font-bold text-white mb-8">What I'm Passionate About</h3>
-          <div class="space-y-5">
-            <div class="flex items-start gap-5 bg-gray-800/40 rounded-2xl p-5 border border-gray-700/40 card-hover">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
-                <i class="fas fa-network-wired text-cyan-400 text-lg"></i>
-              </div>
-              <div>
-                <h4 class="font-semibold text-white mb-1">Network Engineering</h4>
-                <p class="text-gray-400 text-sm">Routing, switching, TCP/IP, VLAN configuration and network infrastructure design.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-5 bg-gray-800/40 rounded-2xl p-5 border border-gray-700/40 card-hover">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
-                <i class="fas fa-shield-alt text-cyan-400 text-lg"></i>
-              </div>
-              <div>
-                <h4 class="font-semibold text-white mb-1">Cybersecurity</h4>
-                <p class="text-gray-400 text-sm">Critical infrastructure protection, threat analysis, and secure systems design.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-5 bg-gray-800/40 rounded-2xl p-5 border border-gray-700/40 card-hover">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
-                <i class="fas fa-brain text-cyan-400 text-lg"></i>
-              </div>
-              <div>
-                <h4 class="font-semibold text-white mb-1">Artificial Intelligence & ML</h4>
-                <p class="text-gray-400 text-sm">Machine learning algorithms, data analysis, and intelligent system development.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-5 bg-gray-800/40 rounded-2xl p-5 border border-gray-700/40 card-hover">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
-                <i class="fas fa-headset text-cyan-400 text-lg"></i>
-              </div>
-              <div>
-                <h4 class="font-semibold text-white mb-1">IT Support</h4>
-                <p class="text-gray-400 text-sm">Technical problem-solving, systems administration, and digital literacy programs.</p>
-              </div>
-            </div>
-          </div>
+        <div class="skills-grid">
+          
+        <article class="skill-card">
+          <h3>Cybersecurity &amp; IT Protection</h3>
+          <ul class="skill-items">
+            <li>Cyber Threat Intelligence</li>
+            <li>IT Baseline Protection (Advanced IT-Grundschutz)</li>
+            <li>Critical Infrastructure Protection (CIP)</li>
+            <li>Security Fundamentals</li>
+            <li>Security and Risk Awareness</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Artificial Intelligence &amp; NLP</h3>
+          <ul class="skill-items">
+            <li>AI Foundations &amp; Terminology</li>
+            <li>Machine Learning</li>
+            <li>Natural Language Processing (NLP)</li>
+            <li>Scikit-learn</li>
+            <li>Practical Workplace AI Applications</li>
+            <li>Responsible AI &amp; Ethics</li>
+            <li>Fairness, Transparency &amp; Accountability</li>
+            <li>AI Bias Detection</li>
+            <li>AI Strategy &amp; Digital Transformation</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Networking &amp; Infrastructure</h3>
+          <ul class="skill-items">
+            <li>Data Communications</li>
+            <li>Enterprise Networking</li>
+            <li>Routing and Switching</li>
+            <li>TCP/IP</li>
+            <li>VLAN Configuration</li>
+            <li>Network Architecture Fundamentals</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Programming, Data &amp; Tools</h3>
+          <ul class="skill-items">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Data Analysis</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Windows</li>
+            <li>Microsoft Office</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Research &amp; Innovation</h3>
+          <ul class="skill-items">
+            <li>Research Idea Verification</li>
+            <li>Research Registration and Tracing</li>
+            <li>Sustainable Technology Concepts</li>
+            <li>Evidence-Based Problem Solving</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <h3>Leadership &amp; Community Service</h3>
+          <ul class="skill-items">
+            <li>Executive Council Governance</li>
+            <li>Membership and Welfare Management</li>
+            <li>Youth Leadership Development</li>
+            <li>Stakeholder Collaboration</li>
+            <li>Event Volunteering</li>
+            <li>Programme Support</li>
+          </ul>
+        </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="section-divider"></div>
+    <!-- ── Projects ── -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Technical Projects</p>
+          <h2 class="section-title">Applied machine learning, web security, and systems work</h2>
+          <p class="section-subtitle">
+            Each entry links to its public GitHub repository with verified technologies and scope.
+          </p>
+        </header>
 
-  <!-- ═══════════════════════════════════════════
-       SKILLS + SERVICES  (updated with images)
-  ═══════════════════════════════════════════ -->
-  <section id="skills" class="py-24 bg-gray-950">
-    <div class="max-w-6xl mx-auto px-6">
-
-      <div class="text-center mb-16">
-        <div class="text-cyan-400 mono text-sm mb-3">// technical_skills & services</div>
-        <h2 class="text-4xl font-bold text-white">Skills, Technologies <span class="text-cyan-400">&amp; Services</span></h2>
-        <p class="text-gray-400 mt-4 max-w-xl mx-auto">A comprehensive overview of the technologies, tools, domains, and services I offer.</p>
-      </div>
-
-      <!-- ── Technical Skills label ── -->
-      <div class="flex items-center gap-4 mb-8">
-        <span class="text-cyan-400 mono text-sm">// technical_skills</span>
-        <div class="flex-1 h-px bg-gradient-to-r from-cyan-500/30 to-transparent"></div>
-      </div>
-
-      <!-- Tech skill cards (4 col) -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-
-        <!-- Networking -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-36 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=80"
-                 alt="Networking" class="w-full h-full object-cover opacity-60"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900"></div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-network-wired text-cyan-400"></i>
-              </div>
-            </div>
+        <div class="projects-grid">
+          
+        <article class="project-card project-card-featured">
+          <div class="project-meta-line">
+            <span class="project-status">Collaborative Academic Project</span>
           </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-5 text-lg">Networking</h3>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Routing & Switching</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>TCP/IP Protocol Suite</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>VLAN Configuration</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Huawei HCIA-Datacom</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Network Protocols</li>
-            </ul>
+          <h3>Machine Learning Based Dietary Recommendation and Reminder System for Diabetic Patients Using Random Forest (NutriCare AI)</h3>
+          <p class="project-summary">Full-stack dietary management platform designed for adults with Type 2 diabetes to address the limitations of generic meal plans.</p>
+          <ul class="project-bullets">
+            <li>Combines a deterministic safety screening layer (filtering allergens, renal contraindications, and excessive carbohydrate spikes) with a supervised Random Forest classifier trained using GroupShuffleSplit for meal suitability scoring.</li>
+            <li>Integrates structured food composition data (FAO/INFOODS 2019 West African Food Composition Tables and USDA profiles) with scheduled meal reminders supporting snooze workflows and patient/clinician portals.</li>
+            <li>Developed collaboratively within a five-member final-year project team; see the linked team repository for full system architecture and implementation modules.</li>
+          </ul>
+          <div class="tech-tags" aria-label="Technologies used">
+            <span class="tech-tag">Python</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">Random Forest</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Laravel / PHP</span><span class="tech-tag">Next.js / TypeScript</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Docker</span>
           </div>
-        </div>
-
-        <!-- Programming & AI/ML -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-36 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&auto=format&fit=crop&q=80"
-                 alt="AI and ML" class="w-full h-full object-cover opacity-60"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900"></div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-brain text-cyan-400"></i>
-              </div>
-            </div>
-          </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-5 text-lg">Programming & AI/ML</h3>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Python</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>SQL</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Machine Learning</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Random Forest Algorithm</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Data Analysis</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Web & Tools -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-36 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&auto=format&fit=crop&q=80"
-                 alt="Web Development" class="w-full h-full object-cover opacity-60"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900"></div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-code text-cyan-400"></i>
-              </div>
-            </div>
-          </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-5 text-lg">Web & Tools</h3>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>HTML5</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>CSS3</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Microsoft Office Suite</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Microsoft Windows</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Scikit-learn</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Soft Skills -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-36 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80"
-                 alt="Teamwork" class="w-full h-full object-cover opacity-60"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900"></div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-users text-cyan-400"></i>
-              </div>
-            </div>
-          </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-5 text-lg">Soft Skills</h3>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Problem Solving</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Team Collaboration</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Leadership</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Adaptability</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0"></span>Communication</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ── Services label ── -->
-      <div class="flex items-center gap-4 mb-8">
-        <span class="text-cyan-400 mono text-sm">// services_offered</span>
-        <div class="flex-1 h-px bg-gradient-to-r from-cyan-500/30 to-transparent"></div>
-      </div>
-
-      <!-- Service cards (3 col) -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-
-        <!-- Digital Services -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-44 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&auto=format&fit=crop&q=80"
-                 alt="Digital Services" class="w-full h-full object-cover opacity-55"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-900"></div>
-            <div class="absolute top-4 left-4">
-              <span class="bg-cyan-500/20 backdrop-blur-sm border border-cyan-500/30 text-cyan-300 text-xs font-semibold px-3 py-1.5 rounded-full">💻 Digital</span>
-            </div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-laptop text-cyan-400"></i>
-              </div>
-            </div>
-          </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-1 text-lg">Digital Services</h3>
-            <p class="text-gray-500 text-xs mb-5">General tech solutions for individuals & businesses</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-cyan-500 text-xs flex-shrink-0"></i>Data entry & documentation</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-cyan-500 text-xs flex-shrink-0"></i>File conversion & formatting</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-cyan-500 text-xs flex-shrink-0"></i>Email & account setup</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-cyan-500 text-xs flex-shrink-0"></i>Tech support & troubleshooting</li>
-            </ul>
-            <a href="#contact" class="mt-6 flex items-center gap-2 text-cyan-400 hover:text-cyan-300 text-sm font-medium transition">
-              Request Service <i class="fas fa-arrow-right text-xs"></i>
+          <div class="project-footer">
+            <a class="text-link" href="https://github.com/markweb-driod/nutricare-ai" target="_blank" rel="noopener noreferrer">
+              View repository (github.com/markweb-driod/nutricare-ai) &rarr;
             </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Online Registrations -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-44 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&auto=format&fit=crop&q=80"
-                 alt="Online Registration" class="w-full h-full object-cover opacity-55"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-900"></div>
-            <div class="absolute top-4 left-4">
-              <span class="bg-blue-500/20 backdrop-blur-sm border border-blue-500/30 text-blue-300 text-xs font-semibold px-3 py-1.5 rounded-full">📋 Registration</span>
-            </div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-clipboard-list text-blue-400"></i>
-              </div>
-            </div>
+        <article class="project-card">
+          <div class="project-meta-line">
+            <span class="project-status">Software Project / Repository</span>
           </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-1 text-lg">Online Registrations</h3>
-            <p class="text-gray-500 text-xs mb-5">Hassle-free registration assistance</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-blue-500 text-xs flex-shrink-0"></i>School & university portals</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-blue-500 text-xs flex-shrink-0"></i>JAMB, WAEC & NECO forms</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-blue-500 text-xs flex-shrink-0"></i>Government agency registrations</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-blue-500 text-xs flex-shrink-0"></i>Course & program enrollments</li>
-            </ul>
-            <a href="#contact" class="mt-6 flex items-center gap-2 text-blue-400 hover:text-blue-300 text-sm font-medium transition">
-              Request Service <i class="fas fa-arrow-right text-xs"></i>
+          <h3>MailSentinel AI — Multi-Account Email Intelligence &amp; Security Platform</h3>
+          <p class="project-summary">Unified web platform built to connect and manage multiple authorized Gmail and Outlook/Microsoft 365 accounts from a single interface.</p>
+          <ul class="project-bullets">
+            <li>Implements multi-account synchronization, AI-assisted summarization and prioritization, semantic search, deadline/task extraction, and phishing/spam threat-detection workflows.</li>
+            <li>Incorporates server-side HTML sanitization (DOMPurify), encryption utilities, OAuth modules, and rate-limiting middleware for safer email processing.</li>
+          </ul>
+          <div class="tech-tags" aria-label="Technologies used">
+            <span class="tech-tag">TypeScript</span><span class="tech-tag">React 19</span><span class="tech-tag">Express</span><span class="tech-tag">Vite</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">Firebase / Firestore</span><span class="tech-tag">Google Gemini API</span><span class="tech-tag">DOMPurify</span>
+          </div>
+          <div class="project-footer">
+            <a class="text-link" href="https://github.com/Immraf/MAILSENTINEL-AI" target="_blank" rel="noopener noreferrer">
+              View repository (github.com/Immraf/MAILSENTINEL-AI) &rarr;
             </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Professional Printing -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-44 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=700&auto=format&fit=crop&q=80"
-                 alt="Professional Printing" class="w-full h-full object-cover opacity-55"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-900"></div>
-            <div class="absolute top-4 left-4">
-              <span class="bg-purple-500/20 backdrop-blur-sm border border-purple-500/30 text-purple-300 text-xs font-semibold px-3 py-1.5 rounded-full">🖨️ Printing</span>
-            </div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-print text-purple-400"></i>
-              </div>
-            </div>
+        <article class="project-card">
+          <div class="project-meta-line">
+            <span class="project-status">Web Application / Repository</span>
           </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-1 text-lg">Professional Printing</h3>
-            <p class="text-gray-500 text-xs mb-5">High-quality print solutions</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-purple-500 text-xs flex-shrink-0"></i>CV & resume printing</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-purple-500 text-xs flex-shrink-0"></i>Academic documents & reports</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-purple-500 text-xs flex-shrink-0"></i>Banners, flyers & posters</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-purple-500 text-xs flex-shrink-0"></i>ID cards & certificates</li>
-            </ul>
-            <a href="#contact" class="mt-6 flex items-center gap-2 text-purple-400 hover:text-purple-300 text-sm font-medium transition">
-              Request Service <i class="fas fa-arrow-right text-xs"></i>
+          <h3>ScamShield Nigeria (naija-ai-guardian)</h3>
+          <p class="project-summary">Community-oriented web application focused on detecting, reporting, and raising awareness about fraud schemes affecting Nigerians.</p>
+          <ul class="project-bullets">
+            <li>Covers phishing, bank impersonation, WhatsApp takeover, POS fraud, and BVN/NIN scam categories through structured reporting workflows.</li>
+            <li>Backed by Supabase Row-Level Security (RLS) and Edge Functions for public report intake and administrative staff provisioning.</li>
+          </ul>
+          <div class="tech-tags" aria-label="Technologies used">
+            <span class="tech-tag">TypeScript</span><span class="tech-tag">React 19</span><span class="tech-tag">Vite</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">shadcn/ui</span><span class="tech-tag">Supabase (Postgres, Auth, Edge Functions)</span>
+          </div>
+          <div class="project-footer">
+            <a class="text-link" href="https://github.com/Immraf/naija-ai-guardian" target="_blank" rel="noopener noreferrer">
+              View repository (github.com/Immraf/naija-ai-guardian) &rarr;
             </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Online Payments & Clearance -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-44 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&auto=format&fit=crop&q=80"
-                 alt="Online Payments" class="w-full h-full object-cover opacity-55"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-900"></div>
-            <div class="absolute top-4 left-4">
-              <span class="bg-green-500/20 backdrop-blur-sm border border-green-500/30 text-green-300 text-xs font-semibold px-3 py-1.5 rounded-full">💳 Payments</span>
-            </div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-green-500/20 border border-green-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-credit-card text-green-400"></i>
-              </div>
-            </div>
+        <article class="project-card">
+          <div class="project-meta-line">
+            <span class="project-status">ML Benchmark Web App / Repository</span>
           </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-1 text-lg">Online Payments & Clearance</h3>
-            <p class="text-gray-500 text-xs mb-5">Secure & seamless payment processing</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-green-500 text-xs flex-shrink-0"></i>School fee & levy payments</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-green-500 text-xs flex-shrink-0"></i>Utility & bill payments</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-green-500 text-xs flex-shrink-0"></i>Academic clearance processing</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-green-500 text-xs flex-shrink-0"></i>Government & agency fees</li>
-            </ul>
-            <a href="#contact" class="mt-6 flex items-center gap-2 text-green-400 hover:text-green-300 text-sm font-medium transition">
-              Request Service <i class="fas fa-arrow-right text-xs"></i>
+          <h3>HeartCheck — Heart Disease Prediction System</h3>
+          <p class="project-summary">Three-tier Flask web application and machine learning pipeline comparing six classifiers for heart-disease decision-support research.</p>
+          <ul class="project-bullets">
+            <li>Evaluates Logistic Regression, k-NN, Decision Tree, Random Forest, SVM, and XGBoost on the 303-row Cleveland benchmark dataset (302 records after deduplication) with cross-validated model selection and preprocessing pipelines.</li>
+            <li>Provides user authentication, CSRF protection, prediction history, CSV export, model-performance views, an admin panel, and 11 automated unit tests. Documented strictly as a benchmark decision-support prototype, not a medical device.</li>
+          </ul>
+          <div class="tech-tags" aria-label="Technologies used">
+            <span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">XGBoost</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">SQLite</span><span class="tech-tag">Matplotlib</span><span class="tech-tag">Docker</span>
+          </div>
+          <div class="project-footer">
+            <a class="text-link" href="https://github.com/Immraf/hearth-disease-app" target="_blank" rel="noopener noreferrer">
+              View repository (github.com/Immraf/hearth-disease-app) &rarr;
             </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Fashion Design & Sewing -->
-        <div class="img-card bg-gray-900 rounded-3xl card-hover border border-gray-800 overflow-hidden">
-          <div class="relative h-44 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=80"
-                 alt="Fashion Design" class="w-full h-full object-cover opacity-55"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-900"></div>
-            <div class="absolute top-4 left-4">
-              <span class="bg-pink-500/20 backdrop-blur-sm border border-pink-500/30 text-pink-300 text-xs font-semibold px-3 py-1.5 rounded-full">✂️ Fashion Design</span>
-            </div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-scissors text-pink-400"></i>
-              </div>
-            </div>
+        <article class="project-card">
+          <div class="project-meta-line">
+            <span class="project-status">Security Lab Architecture &amp; Companion UI</span>
           </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-1 text-lg">Fashion Design & Sewing</h3>
-            <p class="text-gray-500 text-xs mb-5">Creative & custom clothing solutions</p>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-pink-500 text-xs flex-shrink-0"></i>Custom dress & outfit making</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-pink-500 text-xs flex-shrink-0"></i>Traditional & modern styles</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-pink-500 text-xs flex-shrink-0"></i>Alterations & repairs</li>
-              <li class="flex items-center gap-3 text-gray-300 text-sm"><i class="fas fa-check-circle text-pink-500 text-xs flex-shrink-0"></i>Event & occasion outfits</li>
-            </ul>
-            <a href="#contact" class="mt-6 flex items-center gap-2 text-pink-400 hover:text-pink-300 text-sm font-medium transition">
-              Request Service <i class="fas fa-arrow-right text-xs"></i>
+          <h3>Lab Watchdog — Basic SIEM &amp; Log Monitoring Lab</h3>
+          <p class="project-summary">Controlled virtual-lab blueprint and companion web interface for demonstrating security event detection and centralized log monitoring.</p>
+          <ul class="project-bullets">
+            <li>Documents an isolated VirtualBox monitoring architecture spanning a Linux SIEM VM, agent-based log collection concepts, authorized lab reconnaissance, and traffic inspection.</li>
+            <li>Frames security gap assessment, remediation, and system hardening guidelines strictly for authorized, isolated laboratory environments.</li>
+          </ul>
+          <div class="tech-tags" aria-label="Technologies used">
+            <span class="tech-tag">TypeScript</span><span class="tech-tag">React</span><span class="tech-tag">TanStack Start / Router</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">VirtualBox Lab Design</span><span class="tech-tag">SIEM Concepts (Wazuh / OpenSearch / Filebeat)</span>
+          </div>
+          <div class="project-footer">
+            <a class="text-link" href="https://github.com/Immraf/sentinel-den" target="_blank" rel="noopener noreferrer">
+              View repository (github.com/Immraf/sentinel-den) &rarr;
             </a>
           </div>
-        </div>
-
-        <!-- Why Work With Me -->
-        <div class="img-card bg-gradient-to-br from-cyan-900/40 to-blue-900/40 rounded-3xl border border-cyan-500/20 overflow-hidden card-hover">
-          <div class="relative h-44 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&auto=format&fit=crop&q=80"
-                 alt="Why Work With Me" class="w-full h-full object-cover opacity-40"/>
-            <div class="absolute inset-0 bg-gradient-to-b from-cyan-900/30 to-gray-900"></div>
-            <div class="absolute top-4 left-4">
-              <span class="bg-cyan-500/30 backdrop-blur-sm border border-cyan-400/40 text-cyan-200 text-xs font-semibold px-3 py-1.5 rounded-full">⭐ Why Choose Me</span>
-            </div>
-            <div class="absolute bottom-3 left-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/30 border border-cyan-400/40 flex items-center justify-center backdrop-blur-sm">
-                <i class="fas fa-star text-cyan-300"></i>
-              </div>
-            </div>
-          </div>
-          <div class="p-7">
-            <h3 class="font-bold text-white mb-4 text-lg">Why Work With Me?</h3>
-            <ul class="space-y-4">
-              <li class="flex items-start gap-3 text-gray-300 text-sm">
-                <i class="fas fa-bolt text-cyan-400 mt-0.5 flex-shrink-0"></i>
-                <span><span class="text-white font-medium">Fast turnaround</span> — quick delivery on all services</span>
-              </li>
-              <li class="flex items-start gap-3 text-gray-300 text-sm">
-                <i class="fas fa-lock text-cyan-400 mt-0.5 flex-shrink-0"></i>
-                <span><span class="text-white font-medium">Trustworthy</span> — reliable & confidential handling</span>
-              </li>
-              <li class="flex items-start gap-3 text-gray-300 text-sm">
-                <i class="fas fa-tag text-cyan-400 mt-0.5 flex-shrink-0"></i>
-                <span><span class="text-white font-medium">Affordable rates</span> — quality at fair prices</span>
-              </li>
-              <li class="flex items-start gap-3 text-gray-300 text-sm">
-                <i class="fas fa-headset text-cyan-400 mt-0.5 flex-shrink-0"></i>
-                <span><span class="text-white font-medium">Always available</span> — responsive support anytime</span>
-              </li>
-            </ul>
-            <a href="#contact"
-               class="mt-7 bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-6 py-3 rounded-xl text-sm text-center transition flex items-center justify-center gap-2">
-              <i class="fas fa-paper-plane text-xs"></i> Request a Service
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Domain tags -->
-      <div class="bg-gray-900 rounded-3xl p-8 border border-gray-800">
-        <h3 class="text-gray-400 text-sm font-medium mb-5 mono">// domain_expertise</h3>
-        <div class="flex flex-wrap gap-3">
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">🔐 Cybersecurity</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">🧠 Artificial Intelligence</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">📡 Network Engineering</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">🤖 Machine Learning</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">💻 Digital Services</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">📋 Online Registrations</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">🖨️ Professional Printing</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">💳 Online Payments</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">✂️ Fashion Design</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">🖥️ IT Support</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">📊 Data Analysis</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">🌐 Web Technologies</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-cyan-500/20 transition cursor-default">🏗️ Critical Infrastructure</span>
+        </article>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ── Experience & Leadership ── -->
+    <section class="section section-surface" id="experience">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Experience &amp; Leadership</p>
+          <h2 class="section-title">Formal governance and community engagement</h2>
+          <p class="section-subtitle">
+            Distinguishing executive appointments from three-year community work and event volunteering.
+          </p>
+        </header>
 
-  <div class="section-divider"></div>
+        <div class="experience-grid">
+          <div>
+            <h3 class="sub-heading">Formal Appointments</h3>
+            
+            <article class="exp-card exp-card-formal">
+              <span class="exp-type-badge">Formal Appointment</span>
+              <div class="exp-head">
+                <h3>Director, Membership &amp; Welfare</h3>
+                <span class="exp-date">Appointed 4 June 2026 | Tenure: 2026/2027</span>
+              </div>
+              <p class="exp-org">FutureProof NSUKites AI &amp; Machine Learning Club &middot; Nasarawa State University, Keffi</p>
+              <ul class="exp-list">
+                <li>Coordinate membership engagement, welfare initiatives, and executive council operations for the club community.</li>
+                <li>Collaborate with fellow executives to plan and support student programmes in AI, cybersecurity, research, and digital skills.</li>
+                <li>Foster inclusive participation and community development across technical learning initiatives.</li>
+              </ul>
+            </article>
+          </div>
 
-  <!-- ═══════════════════════════════════════════
-       PROJECTS
-  ═══════════════════════════════════════════ -->
-  <section id="projects" class="py-24 bg-gray-900">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="text-cyan-400 mono text-sm mb-3">// featured_project</div>
-        <h2 class="text-4xl font-bold text-white">My <span class="text-cyan-400">Work</span></h2>
-        <p class="text-gray-400 mt-4 max-w-xl mx-auto">Building intelligent solutions at the intersection of AI and healthcare.</p>
+          <div>
+            <h3 class="sub-heading">Volunteering &amp; Community Experience</h3>
+            
+            <article class="exp-card">
+              <div class="exp-head">
+                <h3>Volunteer</h3>
+                <span class="exp-date">12 December 2026</span>
+              </div>
+              <p class="exp-org">DataIntell Summit 2026</p>
+              <p class="exp-desc">Supported event operations and programme coordination during the DataIntell Summit 2026.</p>
+            </article>
+
+            <article class="exp-card">
+              <div class="exp-head">
+                <h3>Volunteer / Community &amp; Technical Support</h3>
+                <span class="exp-date">2024 – 2026 (3 years)</span>
+              </div>
+              <p class="exp-org">American Spaces Nigeria / Window on America Keffi</p>
+              <p class="exp-desc">Three years supporting community technology, educational, and digital literacy initiatives, technical operations, and programme coordination promoting practical skills development.</p>
+            </article>
+
+            <article class="exp-card">
+              <div class="exp-head">
+                <h3>Volunteer</h3>
+                <span class="exp-date">Community Engagement</span>
+              </div>
+              <p class="exp-org">Google Developer Groups (GDG) Keffi</p>
+              <p class="exp-desc">Assisted in organizing developer events, workshops, and community networking activities that encourage collaborative technical learning.</p>
+            </article>
+
+            <article class="exp-card">
+              <div class="exp-head">
+                <h3>Volunteer</h3>
+                <span class="exp-date">Pre-Appointment &amp; Ongoing Support</span>
+              </div>
+              <p class="exp-org">FutureProof NSUKites AI &amp; ML Club</p>
+              <p class="exp-desc">Contributed volunteer support to peer learning sessions and student-led technology outreach activities.</p>
+            </article>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="bg-gray-800/60 rounded-3xl p-10 border border-gray-700/50 card-hover mb-8 relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full -translate-y-32 translate-x-32"></div>
-        <div class="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/5 rounded-full translate-y-24 -translate-x-24"></div>
-        <div class="relative z-10">
-          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+    <!-- ── Credentials ── -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Certifications &amp; Training</p>
+          <h2 class="section-title">14 consolidated credentials (reverse chronological)</h2>
+          <p class="section-subtitle">
+            Preserving exact issuing organizations and credential distinctions between training completions, attendance,
+            participation, volunteer service, and formal appointment.
+          </p>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter credentials by category">
+          <button type="button" class="filter-btn" data-cred-filter="all" aria-pressed="true">All (14)</button>
+          <button type="button" class="filter-btn" data-cred-filter="training" aria-pressed="false">Training (7)</button>
+          <button type="button" class="filter-btn" data-cred-filter="programme" aria-pressed="false">Programmes (2)</button>
+          <button type="button" class="filter-btn" data-cred-filter="event" aria-pressed="false">Summits &amp; Workshops (3)</button>
+          <button type="button" class="filter-btn" data-cred-filter="leadership" aria-pressed="false">Appointments &amp; Service (2)</button>
+        </div>
+
+        <ol class="credentials-list">
+          
+          <li class="cred-row" data-cred-category="event">
+            <span class="cred-index">1.</span>
             <div>
-              <div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-3 py-1 mb-4">
-                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                <span class="text-green-300 text-xs font-medium">In Progress · 2025</span>
-              </div>
-              <h3 class="text-2xl md:text-3xl font-bold text-white leading-tight max-w-2xl">
-                Machine Learning Dietary Recommendation System for Diabetic Patients
-              </h3>
+              <div class="cred-title">DataIntell Summit 2026</div>
+              <div class="cred-meta">DataIntell Summit &middot; <span class="cred-type">Certificate of Attendance</span></div>
             </div>
-            <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
-              <i class="fas fa-heartbeat text-cyan-400 text-2xl"></i>
+            <span class="cred-date">12 December 2026</span>
+          </li>
+
+          <li class="cred-row" data-cred-category="event">
+            <span class="cred-index">2.</span>
+            <div>
+              <div class="cred-title">Hands-on Workshop on Checking, Registering and Tracing Research Ideas</div>
+              <div class="cred-meta">DataIntell Summit 2026 &middot; <span class="cred-type">Workshop Attendance</span></div>
             </div>
-          </div>
-          <p class="text-gray-300 leading-relaxed mb-8 text-lg max-w-3xl">
-            Developing an intelligent recommendation system using the
-            <span class="text-cyan-300 font-medium">Random Forest machine learning algorithm</span>
-            to generate personalized dietary plans for diabetic patients. The system analyzes patient data including
-            medical history, glucose levels, and dietary habits to improve dietary management and overall health outcomes.
-          </p>
-          <div class="grid md:grid-cols-3 gap-4 mb-8">
-            <div class="bg-gray-900/60 rounded-2xl p-4 border border-gray-700/40">
-              <i class="fas fa-database text-cyan-400 mb-2 block"></i>
-              <p class="text-white text-sm font-medium">Patient Data Analysis</p>
-              <p class="text-gray-500 text-xs mt-1">Structured medical & dietary datasets</p>
+            <span class="cred-date">12 December 2026</span>
+          </li>
+
+          <li class="cred-row" data-cred-category="leadership">
+            <span class="cred-index">3.</span>
+            <div>
+              <div class="cred-title">Volunteer</div>
+              <div class="cred-meta">DataIntell Summit 2026 &middot; <span class="cred-type">Volunteer Service</span></div>
             </div>
-            <div class="bg-gray-900/60 rounded-2xl p-4 border border-gray-700/40">
-              <i class="fas fa-tree text-cyan-400 mb-2 block"></i>
-              <p class="text-white text-sm font-medium">Random Forest Model</p>
-              <p class="text-gray-500 text-xs mt-1">Ensemble ML classification algorithm</p>
+            <span class="cred-date">12 December 2026</span>
+          </li>
+
+          <li class="cred-row" data-cred-category="programme">
+            <span class="cred-index">4.</span>
+            <div>
+              <div class="cred-title">Youth Leadership Development Programme</div>
+              <div class="cred-meta">LEAP Africa / Nigeria Youth Futures Fund &middot; <span class="cred-type">Programme Completion</span></div>
             </div>
-            <div class="bg-gray-900/60 rounded-2xl p-4 border border-gray-700/40">
-              <i class="fas fa-utensils text-cyan-400 mb-2 block"></i>
-              <p class="text-white text-sm font-medium">Personalized Plans</p>
-              <p class="text-gray-500 text-xs mt-1">Tailored dietary recommendations</p>
+            <span class="cred-date">2026</span>
+          </li>
+
+          <li class="cred-row" data-cred-category="training">
+            <span class="cred-index">5.</span>
+            <div>
+              <div class="cred-title">Cyber Threat Intelligence</div>
+              <div class="cred-meta">atingi / GIZ GmbH &middot; <span class="cred-type">Training Completion</span></div>
             </div>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <span class="bg-cyan-900/40 border border-cyan-700/40 text-cyan-200 px-4 py-2 rounded-xl text-sm font-medium"><i class="fab fa-python mr-1"></i> Python</span>
-            <span class="bg-cyan-900/40 border border-cyan-700/40 text-cyan-200 px-4 py-2 rounded-xl text-sm font-medium"><i class="fas fa-tree mr-1"></i> Random Forest</span>
-            <span class="bg-cyan-900/40 border border-cyan-700/40 text-cyan-200 px-4 py-2 rounded-xl text-sm font-medium"><i class="fas fa-cogs mr-1"></i> Scikit-learn</span>
-            <span class="bg-cyan-900/40 border border-cyan-700/40 text-cyan-200 px-4 py-2 rounded-xl text-sm font-medium"><i class="fas fa-chart-bar mr-1"></i> Data Analysis</span>
-            <span class="bg-cyan-900/40 border border-cyan-700/40 text-cyan-200 px-4 py-2 rounded-xl text-sm font-medium"><i class="fas fa-database mr-1"></i> SQL</span>
-          </div>
-        </div>
-      </div>
+            <span class="cred-date">22 July 2026</span>
+          </li>
 
-      <div class="text-center">
-        <a href="https://github.com/Immraf" target="_blank"
-           class="inline-flex items-center gap-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-cyan-500/40 px-8 py-4 rounded-2xl text-gray-300 hover:text-white transition font-medium">
-          <i class="fab fa-github text-xl"></i>
-          View All Projects on GitHub
-          <i class="fas fa-arrow-right text-sm text-cyan-400"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ═══════════════════════════════════════════
-       EXPERIENCE
-  ═══════════════════════════════════════════ -->
-  <section id="experience" class="py-24 bg-gray-950">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-16">
-        <div class="text-cyan-400 mono text-sm mb-3">// leadership_&_volunteer</div>
-        <h2 class="text-4xl font-bold text-white">Experience & <span class="text-cyan-400">Involvement</span></h2>
-      </div>
-
-      <div class="grid lg:grid-cols-2 gap-10">
-        <!-- Leadership -->
-        <div>
-          <h3 class="text-xl font-bold text-cyan-400 mb-8 flex items-center gap-3">
-            <i class="fas fa-crown"></i> Leadership Roles
-          </h3>
-          <div class="space-y-8">
-            <div class="timeline-item">
-              <div class="bg-gray-900 rounded-2xl p-7 border border-gray-800 card-hover ml-4">
-                <div class="flex justify-between items-start mb-3">
-                  <div>
-                    <h4 class="font-bold text-white text-lg">Director, Membership & Welfare</h4>
-                    <p class="text-cyan-400 text-sm font-medium mt-1">FutureProof NSUKites AI & Machine Learning Club</p>
-                  </div>
-                  <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs px-3 py-1 rounded-full whitespace-nowrap">2025 – Present</span>
-                </div>
-                <ul class="space-y-2 mt-4">
-                  <li class="flex items-start gap-2 text-gray-400 text-sm">
-                    <i class="fas fa-chevron-right text-cyan-500 text-xs mt-1 flex-shrink-0"></i>
-                    Coordinate membership engagement, welfare, and community development initiatives.
-                  </li>
-                  <li class="flex items-start gap-2 text-gray-400 text-sm">
-                    <i class="fas fa-chevron-right text-cyan-500 text-xs mt-1 flex-shrink-0"></i>
-                    Collaborate with executive members to organize events on AI, cybersecurity, and digital skills.
-                  </li>
-                  <li class="flex items-start gap-2 text-gray-400 text-sm">
-                    <i class="fas fa-chevron-right text-cyan-500 text-xs mt-1 flex-shrink-0"></i>
-                    Promote student participation in research and technical programs.
-                  </li>
-                </ul>
-                <div class="flex flex-wrap gap-2 mt-5">
-                  <span class="bg-gray-800 text-gray-400 text-xs px-3 py-1 rounded-full">AI/ML</span>
-                  <span class="bg-gray-800 text-gray-400 text-xs px-3 py-1 rounded-full">Leadership</span>
-                  <span class="bg-gray-800 text-gray-400 text-xs px-3 py-1 rounded-full">Community</span>
-                </div>
-              </div>
+          <li class="cred-row" data-cred-category="training">
+            <span class="cred-index">6.</span>
+            <div>
+              <div class="cred-title">IOE–Microsoft AI Fluency Training (Six Modules)</div>
+              <div class="cred-meta">IOE / Microsoft &middot; <span class="cred-type">Training Completion</span></div>
             </div>
-          </div>
-        </div>
+            <span class="cred-date">21 July 2026</span>
+          </li>
 
-        <!-- Volunteer -->
-        <div>
-          <h3 class="text-xl font-bold text-cyan-400 mb-8 flex items-center gap-3">
-            <i class="fas fa-hands-helping"></i> Volunteer Work
-          </h3>
-          <div class="space-y-6">
-            <div class="bg-gray-900 rounded-2xl p-7 border border-gray-800 card-hover">
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
-                  <i class="fas fa-flag-usa text-blue-400"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-white mb-1">Volunteer</h4>
-                  <p class="text-cyan-400 text-sm font-medium mb-3">American Spaces Nigeria</p>
-                  <p class="text-gray-400 text-sm leading-relaxed">
-                    Supported digital literacy programs and community technology & innovation initiatives.
-                    Participated in programs promoting digital skills across the community.
-                  </p>
-                  <div class="flex flex-wrap gap-2 mt-4">
-                    <span class="bg-gray-800 text-gray-400 text-xs px-3 py-1 rounded-full">Digital Literacy</span>
-                    <span class="bg-gray-800 text-gray-400 text-xs px-3 py-1 rounded-full">Community Outreach</span>
-                  </div>
-                </div>
-              </div>
+          <li class="cred-row" data-cred-category="training">
+            <span class="cred-index">7.</span>
+            <div>
+              <div class="cred-title">AI in Practice: Natural Language Processing</div>
+              <div class="cred-meta">atingi / FAIR FORWARD &middot; <span class="cred-type">Training Completion</span></div>
             </div>
-            <div class="bg-gray-900 rounded-2xl p-7 border border-gray-800 card-hover">
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0">
-                  <i class="fab fa-google text-green-400"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-white mb-1">Volunteer</h4>
-                  <p class="text-cyan-400 text-sm font-medium mb-3">Google Developer Groups (GDG)</p>
-                  <p class="text-gray-400 text-sm leading-relaxed">
-                    Assisted in organizing technology events, workshops, and developer community networking activities.
-                    Promoted learning and technical skill-sharing among developers.
-                  </p>
-                  <div class="flex flex-wrap gap-2 mt-4">
-                    <span class="bg-gray-800 text-gray-400 text-xs px-3 py-1 rounded-full">Tech Events</span>
-                    <span class="bg-gray-800 text-gray-400 text-xs px-3 py-1 rounded-full">Developer Community</span>
-                  </div>
-                </div>
-              </div>
+            <span class="cred-date">17 July 2026</span>
+          </li>
+
+          <li class="cred-row" data-cred-category="training">
+            <span class="cred-index">8.</span>
+            <div>
+              <div class="cred-title">Advanced IT-Grundschutz</div>
+              <div class="cred-meta">atingi / GIZ GmbH &middot; <span class="cred-type">Training Completion</span></div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <span class="cred-date">9 July 2026</span>
+          </li>
 
-  <div class="section-divider"></div>
+          <li class="cred-row" data-cred-category="programme">
+            <span class="cred-index">9.</span>
+            <div>
+              <div class="cred-title">Sustainable Tech</div>
+              <div class="cred-meta">LEAP Africa / Microsoft / Wootlab Foundation &middot; <span class="cred-type">Programme Completion</span></div>
+            </div>
+            <span class="cred-date">8 July 2026</span>
+          </li>
 
-  <!-- ═══════════════════════════════════════════
-       CERTIFICATIONS
-  ═══════════════════════════════════════════ -->
-  <section id="certifications" class="py-24 bg-gray-900">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="text-cyan-400 mono text-sm mb-3">// certifications</div>
-        <h2 class="text-4xl font-bold text-white">Industry <span class="text-cyan-400">Certifications</span></h2>
-        <p class="text-gray-400 mt-4 max-w-xl mx-auto">Continuous learning backed by recognized industry credentials.</p>
-      </div>
+          <li class="cred-row" data-cred-category="training">
+            <span class="cred-index">10.</span>
+            <div>
+              <div class="cred-title">Introduction to Critical Infrastructure Protection (ICIP)</div>
+              <div class="cred-meta">OPSWAT Academy &middot; <span class="cred-type">Training Completion</span></div>
+            </div>
+            <span class="cred-date">29 June 2026</span>
+          </li>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="cert-card p-7 rounded-2xl">
-          <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5">
-            <i class="fas fa-network-wired text-red-400 text-xl"></i>
-          </div>
-          <h4 class="font-bold text-white mb-2">Huawei HCIA-Datacom V1.0</h4>
-          <p class="text-gray-500 text-sm">Training & Course Completion Certificate in enterprise networking fundamentals.</p>
-          <span class="inline-block mt-4 bg-red-500/10 text-red-300 text-xs px-3 py-1 rounded-full">Huawei</span>
-        </div>
-        <div class="cert-card p-7 rounded-2xl">
-          <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-5">
-            <i class="fas fa-chart-line text-blue-400 text-xl"></i>
-          </div>
-          <h4 class="font-bold text-white mb-2">IBM Digital Skills – Data Science</h4>
-          <p class="text-gray-500 text-sm">Introduction to Data Science & Interactive Workshop completion.</p>
-          <span class="inline-block mt-4 bg-blue-500/10 text-blue-300 text-xs px-3 py-1 rounded-full">IBM</span>
-        </div>
-        <div class="cert-card p-7 rounded-2xl">
-          <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-5">
-            <i class="fas fa-shield-alt text-orange-400 text-xl"></i>
-          </div>
-          <h4 class="font-bold text-white mb-2">OPSWAT – ICIP Certification</h4>
-          <p class="text-gray-500 text-sm">Introduction to Critical Infrastructure Protection (ICIP) from OPSWAT Academy.</p>
-          <span class="inline-block mt-4 bg-orange-500/10 text-orange-300 text-xs px-3 py-1 rounded-full">OPSWAT</span>
-        </div>
-        <div class="cert-card p-7 rounded-2xl">
-          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-5">
-            <i class="fas fa-brain text-purple-400 text-xl"></i>
-          </div>
-          <h4 class="font-bold text-white mb-2">WDSF AI – Design & Transparency</h4>
-          <p class="text-gray-500 text-sm">AI Design, Transparency & Accountability Training completion.</p>
-          <span class="inline-block mt-4 bg-purple-500/10 text-purple-300 text-xs px-3 py-1 rounded-full">WDSF</span>
-        </div>
-        <div class="cert-card p-7 rounded-2xl">
-          <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center mb-5">
-            <i class="fas fa-robot text-green-400 text-xl"></i>
-          </div>
-          <h4 class="font-bold text-white mb-2">DataIntell Summit 2025</h4>
-          <p class="text-gray-500 text-sm">Bias Detection in AI-Powered Fintech Systems summit certificate.</p>
-          <span class="inline-block mt-4 bg-green-500/10 text-green-300 text-xs px-3 py-1 rounded-full">DataIntell</span>
-        </div>
-        <div class="cert-card p-7 rounded-2xl">
-          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-5">
-            <i class="fas fa-globe-africa text-cyan-400 text-xl"></i>
-          </div>
-          <h4 class="font-bold text-white mb-2">Digital Skills Program – Africa</h4>
-          <p class="text-gray-500 text-sm">Employability & Human Development in Africa digital skills program.</p>
-          <span class="inline-block mt-4 bg-cyan-500/10 text-cyan-300 text-xs px-3 py-1 rounded-full">Africa Dev</span>
-        </div>
-      </div>
+          <li class="cred-row" data-cred-category="training">
+            <span class="cred-index">11.</span>
+            <div>
+              <div class="cred-title">Cyber Security</div>
+              <div class="cred-meta">3MTT Initiative / NITDA / FMCIDE &middot; <span class="cred-type">Training Completion</span></div>
+            </div>
+            <span class="cred-date">5 June 2026</span>
+          </li>
 
-      <div class="mt-6">
-        <div class="cert-card p-7 rounded-2xl max-w-md">
-          <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5">
-            <i class="fas fa-network-wired text-red-400 text-xl"></i>
-          </div>
-          <h4 class="font-bold text-white mb-2">Huawei HCIA-Datacom Course</h4>
-          <p class="text-gray-500 text-sm">Huawei HCIA-DATACOM full course completion certificate.</p>
-          <span class="inline-block mt-4 bg-red-500/10 text-red-300 text-xs px-3 py-1 rounded-full">Huawei</span>
-        </div>
-      </div>
-    </div>
-  </section>
+          <li class="cred-row" data-cred-category="leadership">
+            <span class="cred-index">12.</span>
+            <div>
+              <div class="cred-title">Director, Membership &amp; Welfare</div>
+              <div class="cred-meta">FutureProof NSUKites AI &amp; ML Club &middot; <span class="cred-type">Letter of Appointment</span></div>
+            </div>
+            <span class="cred-date">4 June 2026</span>
+          </li>
 
-  <div class="section-divider"></div>
+          <li class="cred-row" data-cred-category="event">
+            <span class="cred-index">13.</span>
+            <div>
+              <div class="cred-title">Interactive Workshop on Bias Detection in AI-Powered Fintech Systems</div>
+              <div class="cred-meta">DataIntell Summit 2025 &middot; <span class="cred-type">Workshop Participation</span></div>
+            </div>
+            <span class="cred-date">14 December 2025</span>
+          </li>
 
-  <!-- ═══════════════════════════════════════════
-       CONTACT
-  ═══════════════════════════════════════════ -->
-  <section id="contact" class="py-24 bg-gray-950">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <div class="text-cyan-400 mono text-sm mb-3">// contact_me</div>
-        <h2 class="text-4xl font-bold text-white">Let's <span class="text-cyan-400">Connect</span></h2>
-        <p class="text-gray-400 mt-4 max-w-xl mx-auto">
-          Open to opportunities in Network Engineering, Cybersecurity, AI/ML, and IT roles.
-          I'd love to hear from you!
+          <li class="cred-row" data-cred-category="training">
+            <span class="cred-index">14.</span>
+            <div>
+              <div class="cred-title">HCIA-DATACOM</div>
+              <div class="cred-meta">Huawei ICT Academy &middot; <span class="cred-type">Training Completion</span></div>
+            </div>
+            <span class="cred-date">11 November 2025</span>
+          </li>
+        </ol>
+        <p class="cred-note">
+          Training completions are not represented as vendor certification exams. All entries match the CV document.
         </p>
       </div>
+    </section>
 
-      <div class="grid md:grid-cols-2 gap-6 mb-10">
-        <a href="mailto:umarimran274@gmail.com" class="contact-card p-8 rounded-2xl flex items-center gap-5 group">
-          <div class="w-14 h-14 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-red-500/20 transition">
-            <i class="fas fa-envelope text-red-400 text-xl"></i>
-          </div>
+    <!-- ── Dedicated Curriculum Vitae Section ── -->
+    <section class="section section-surface" id="cv">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Curriculum Vitae</p>
+          <h2 class="section-title">Download or preview my latest CV</h2>
+        </header>
+
+        <div class="cv-showcase">
           <div>
-            <p class="text-gray-400 text-sm mb-1">Send an email</p>
-            <p class="text-white font-semibold">umarimran274@gmail.com</p>
-          </div>
-          <i class="fas fa-arrow-right text-gray-600 group-hover:text-cyan-400 transition ml-auto"></i>
-        </a>
+            <h3 class="cv-showcase-title">ATS-Friendly Graduate CV (Photograph-Free)</h3>
+            <p class="cv-showcase-copy">
+              Built as a separate single-column document so my portfolio portrait never leaks into the downloaded PDF
+              or print output. Downloads directly from this site with zero third-party redirects, and updates
+              automatically whenever a newer version of the PDF is published.
+            </p>
 
-        <a href="https://www.linkedin.com/in/imran-umar-98405b30a" target="_blank" class="contact-card p-8 rounded-2xl flex items-center gap-5 group">
-          <div class="w-14 h-14 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-500/20 transition">
-            <i class="fab fa-linkedin text-blue-400 text-xl"></i>
-          </div>
-          <div>
-            <p class="text-gray-400 text-sm mb-1">Connect on LinkedIn</p>
-            <p class="text-white font-semibold">imran-umar-98405b30a</p>
-          </div>
-          <i class="fas fa-arrow-right text-gray-600 group-hover:text-cyan-400 transition ml-auto"></i>
-        </a>
+            <ul class="cv-spec-list">
+              <li>2 A4 pages</li>
+              <li>Selectable vector text</li>
+              <li>10 clickable links</li>
+              <li>Zero profile photograph</li>
+            </ul>
 
-        <a href="https://github.com/Immraf/" target="_blank" class="contact-card p-8 rounded-2xl flex items-center gap-5 group">
-          <div class="w-14 h-14 rounded-xl bg-gray-600/10 border border-gray-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-gray-500/20 transition">
-            <i class="fab fa-github text-gray-300 text-xl"></i>
-          </div>
-          <div>
-            <p class="text-gray-400 text-sm mb-1">View on GitHub</p>
-            <p class="text-white font-semibold">Immraf</p>
-          </div>
-          <i class="fas fa-arrow-right text-gray-600 group-hover:text-cyan-400 transition ml-auto"></i>
-        </a>
-
-        <div class="contact-card p-8 rounded-2xl flex items-center gap-5">
-          <div class="w-14 h-14 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0">
-            <i class="fas fa-phone text-green-400 text-xl"></i>
-          </div>
-          <div>
-            <p class="text-gray-400 text-sm mb-1">Call or WhatsApp</p>
-            <p class="text-white font-semibold">+234 903 385 4686</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-gray-900 rounded-2xl p-8 border border-gray-800 text-center">
-        <p class="text-gray-400 mb-4">
-          📍 Based in <span class="text-white font-medium">Keffi, Nasarawa State, Nigeria</span> — open to remote and on-site roles.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full text-sm">Network Engineering</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full text-sm">Cybersecurity</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full text-sm">AI / ML</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full text-sm">IT Support</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full text-sm">Digital Services</span>
-          <span class="bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full text-sm">Fashion Design</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════════ -->
-  <footer class="bg-black py-12 border-t border-gray-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid md:grid-cols-3 gap-10 mb-10">
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center">
-              <span class="text-cyan-400 font-bold text-sm">IU</span>
+            <div class="cv-action-group">
+              <a href="Umar_Imran_Bin_CV.pdf" download="Umar_Imran_Bin_CV.pdf" class="btn btn-cyan btn-lg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download CV
+              </a>
+              <a href="cv.html" class="btn btn-navy btn-lg">Preview CV</a>
+              <a href="mailto:umarimran274@gmail.com?subject=Opportunity%20%2F%20CV%20Inquiry%20%E2%80%94%20Umar%20Imran%20Bin" class="btn btn-outline btn-lg">Email Me</a>
             </div>
-            <span class="text-white font-bold text-lg">Umar Imran Bin</span>
+
+            <p class="cv-file-note">
+              File: <code>Umar_Imran_Bin_CV.pdf</code> &middot;
+              <span id="cvPdfSize">144 KB</span> &middot;
+              Updated December 2026
+            </p>
           </div>
-          <p class="text-gray-500 text-sm leading-relaxed">
-            Final-year CS student passionate about networking, cybersecurity, and AI/ML.
-            Building the future one line of code at a time.
-          </p>
-        </div>
-        <div>
-          <h4 class="text-white font-semibold mb-4 text-sm">Quick Links</h4>
-          <div class="space-y-2">
-            <a href="#about"          class="block text-gray-500 hover:text-cyan-400 text-sm transition">About</a>
-            <a href="#skills"         class="block text-gray-500 hover:text-cyan-400 text-sm transition">Skills & Services</a>
-            <a href="#projects"       class="block text-gray-500 hover:text-cyan-400 text-sm transition">Projects</a>
-            <a href="#certifications" class="block text-gray-500 hover:text-cyan-400 text-sm transition">Certifications</a>
-            <a href="#contact"        class="block text-gray-500 hover:text-cyan-400 text-sm transition">Contact</a>
-          </div>
-        </div>
-        <div>
-          <h4 class="text-white font-semibold mb-4 text-sm">Connect</h4>
-          <div class="flex gap-4">
-            <a href="mailto:umarimran274@gmail.com"
-               class="w-10 h-10 bg-gray-800 hover:bg-red-500/20 border border-gray-700 hover:border-red-500/40 rounded-xl flex items-center justify-center transition">
-              <i class="fas fa-envelope text-gray-400 text-sm"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/imran-umar-98405b30a" target="_blank"
-               class="w-10 h-10 bg-gray-800 hover:bg-blue-500/20 border border-gray-700 hover:border-blue-500/40 rounded-xl flex items-center justify-center transition">
-              <i class="fab fa-linkedin text-gray-400 text-sm"></i>
-            </a>
-            <a href="https://github.com/Immraf" target="_blank"
-               class="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-xl flex items-center justify-center transition">
-              <i class="fab fa-github text-gray-400 text-sm"></i>
-            </a>
+
+          <div class="cv-mini-sheet" aria-hidden="true">
+            <div class="cv-mini-doc">
+              <div class="cv-mini-name">Umar Imran Bin</div>
+              <div class="cv-mini-role">Computer Science Graduate &middot; Networking &middot; Cybersecurity &middot; AI/ML</div>
+              <ul class="cv-mini-outline">
+                <li><strong>Professional Summary</strong><span>Class of 2026</span></li>
+                <li><strong>Education</strong><span>B.Sc. (2nd Class Lower)</span></li>
+                <li><strong>Technical Competencies</strong><span>6 categories</span></li>
+                <li><strong>Technical Projects</strong><span>5 repos</span></li>
+                <li><strong>Leadership &amp; Experience</strong><span>2024&ndash;2027</span></li>
+                <li><strong>Credentials</strong><span>14 entries</span></li>
+                <li><strong>Research Interests</strong><span>7 areas</span></li>
+              </ul>
+            </div>
+            <div class="cv-mini-footer">
+              <span>No photograph included</span>
+              <span>A4 Print &amp; PDF</span>
+            </div>
           </div>
         </div>
       </div>
-      <div class="border-t border-gray-800 pt-6 text-center">
-        <p class="text-gray-600 text-xs">© 2026 Umar Imran Bin. Professional Portfolio · Keffi, Nasarawa State, Nigeria.</p>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section class="section" id="contact">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-subtitle">
+            Open to graduate roles, research opportunities, technology fellowships, and collaborations in networking,
+            cybersecurity, AI/ML, and IT support.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <a href="mailto:umarimran274@gmail.com" class="contact-card">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">umarimran274@gmail.com</span>
+          </a>
+          <a href="tel:+2349033854686" class="contact-card">
+            <span class="contact-label">Telephone</span>
+            <span class="contact-value">+234 903 385 4686</span>
+          </a>
+          <a href="https://linkedin.com/in/umar-imran-98405b30a" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/umar-imran-98405b30a</span>
+          </a>
+          <a href="https://github.com/Immraf" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/Immraf</span>
+          </a>
+          <a href="https://portfolio-73ea.vercel.app/" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-label">Portfolio</span>
+            <span class="contact-value">portfolio-73ea.vercel.app</span>
+          </a>
+          <div class="contact-card">
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Keffi, Nasarawa State, Nigeria</span>
+          </div>
+        </div>
+
+        <div class="contact-cta-bar">
+          <p><strong>Interested in working together?</strong> Reach out directly by email or grab the latest PDF copy of my CV.</p>
+          <div class="contact-cta-actions">
+            <a href="mailto:umarimran274@gmail.com?subject=Opportunity%20%2F%20CV%20Inquiry%20%E2%80%94%20Umar%20Imran%20Bin" class="btn btn-cyan">Email umarimran274@gmail.com</a>
+            <a href="Umar_Imran_Bin_CV.pdf" download="Umar_Imran_Bin_CV.pdf" class="btn btn-outline-light">Download CV (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">Umar Imran Bin</p>
+          <p class="footer-sub">Computer Science Graduate &middot; Keffi, Nasarawa State, Nigeria</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="Umar_Imran_Bin_CV.pdf" download="Umar_Imran_Bin_CV.pdf">Download CV</a>
+          <a href="cv.html">Preview CV</a>
+          <a href="mailto:umarimran274@gmail.com">Email</a>
+          <a href="https://linkedin.com/in/umar-imran-98405b30a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Immraf" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Umar Imran Bin. All rights reserved.</span>
+        <span>CV PDF kept separate from portfolio profile photograph.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Back to Top -->
-  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
-          class="fixed bottom-8 right-8 w-12 h-12 bg-cyan-500 hover:bg-cyan-400 text-black rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/30 transition opacity-0 pointer-events-none z-50">
-    <i class="fas fa-arrow-up"></i>
-  </button>
-
-  <!-- ═══════════════════════════════════════════
-       SCRIPTS
-  ═══════════════════════════════════════════ -->
-  <script>
-    // Typing animation
-    const phrases = ["Network Engineer","Cybersecurity Enthusiast","AI/ML Developer","CS Final Year Student","Digital Services Provider","Fashion Designer","Problem Solver"];
-    let phraseIndex = 0, charIndex = 0, isDeleting = false;
-    const typedEl = document.getElementById("typedText");
-    function type() {
-      const current = phrases[phraseIndex];
-      if (isDeleting) {
-        typedEl.textContent = current.substring(0, charIndex--);
-        if (charIndex < 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; setTimeout(type, 500); return; }
-      } else {
-        typedEl.textContent = current.substring(0, charIndex++);
-        if (charIndex > current.length) { isDeleting = true; setTimeout(type, 2000); return; }
-      }
-      setTimeout(type, isDeleting ? 60 : 100);
-    }
-    type();
-
-    // Scroll progress + back-to-top
-    window.addEventListener("scroll", () => {
-      const scrollTop = document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      document.getElementById("scrollIndicator").style.width = (scrollTop / scrollHeight * 100) + "%";
-      const btn = document.getElementById("backToTop");
-      if (scrollTop > 400) { btn.classList.remove("opacity-0","pointer-events-none"); }
-      else { btn.classList.add("opacity-0","pointer-events-none"); }
-    });
-
-    // Mobile menu
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const menuIcon   = document.getElementById("menuIcon");
-    menuToggle.addEventListener("click", () => {
-      mobileMenu.classList.toggle("active");
-      menuIcon.className = mobileMenu.classList.contains("active") ? "fas fa-times text-xl" : "fas fa-bars text-xl";
-    });
-    function closeMobileMenu() {
-      mobileMenu.classList.remove("active");
-      menuIcon.className = "fas fa-bars text-xl";
-    }
-
-    // Skill bar scroll animation
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll('.skill-fill').forEach(bar => {
-            bar.style.animationPlayState = 'running';
-          });
-        }
-      });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('.skill-bar').forEach(bar => {
-      const fill = bar.querySelector('.skill-fill');
-      if (fill) fill.style.animationPlayState = 'paused';
-      observer.observe(bar.parentElement.parentElement);
-    });
-  </script>
+  <script src="assets/js/portfolio.js" defer></script>
 </body>
 </html>
