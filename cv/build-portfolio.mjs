@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cvData } from "./cv-data.js";
+import { servicesMeta, serviceCategories, buildWhatsAppUrl } from "./services-data.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -26,6 +27,17 @@ function esc(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function serviceIconSvg(icon) {
+  const icons = {
+    laptop: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>`,
+    clipboard: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="m9 14 2 2 4-4"></path></svg>`,
+    printer: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>`,
+    "credit-card": `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>`,
+    scissors: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>`,
+  };
+  return icons[icon] || icons.laptop;
 }
 
 function classifyCredential(cred) {
@@ -143,13 +155,52 @@ const credentialsHtml = cvData.credentials
   })
   .join("\n");
 
+const servicesHtml = serviceCategories
+  .map((svc) => {
+    const waUrl = buildWhatsAppUrl(svc.whatsappTopic);
+    return `
+        <article class="service-card" id="service-${esc(svc.id)}">
+          <div class="service-media">
+            <img src="${esc(svc.image)}" alt="${esc(svc.imageAlt)}" loading="lazy" width="880" height="495">
+            <span class="service-icon-badge" aria-hidden="true">${serviceIconSvg(svc.icon)}</span>
+          </div>
+          <div class="service-body">
+            <h3>${esc(svc.title)}</h3>
+            <p class="service-desc">${esc(svc.description)}</p>
+            <ul class="service-list">
+              ${svc.items.map((item) => `<li>${esc(item)}</li>`).join("\n              ")}
+            </ul>
+            <div class="service-actions">
+              <a
+                href="${esc(waUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-cyan btn-sm"
+                aria-label="Request ${esc(svc.title)} on WhatsApp"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                Request Service
+              </a>
+              <a href="#contact" class="service-contact-link">Contact section &rarr;</a>
+            </div>
+          </div>
+        </article>`;
+  })
+  .join("\n");
+
+const whatsappGeneralUrl = `https://wa.me/${servicesMeta.whatsappDigits}?text=${encodeURIComponent(
+  `Hello Umar (${servicesMeta.brandName}), I would like to enquire about your services.`
+)}`;
+
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Umar Imran Bin — Computer Science graduate specializing in Network Engineering, Cybersecurity, Artificial Intelligence, and Machine Learning. Download the latest ATS-friendly CV.">
-  <title>Umar Imran Bin — Computer Science Graduate | Networking, Cybersecurity &amp; AI/ML</title>
+  <meta name="description" content="Umar Imran Bin — Computer Science graduate specializing in Network Engineering, Cybersecurity, AI/ML, and Digital$Money digital solutions in Keffi and online.">
+  <title>Umar Imran Bin — Computer Science Graduate | Networking, Cybersecurity, AI/ML &amp; Digital Solutions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -173,6 +224,7 @@ const html = `<!DOCTYPE html>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#cv">CV</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -206,6 +258,7 @@ const html = `<!DOCTYPE html>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#services">Digital Services</a></li>
         <li><a href="#cv">Curriculum Vitae</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -226,7 +279,7 @@ const html = `<!DOCTYPE html>
         <div>
           <p class="hero-eyebrow">Computer Science Graduate &middot; Class of 2026</p>
           <h1>${esc(cvData.profile.fullName)}</h1>
-          <p class="hero-role">${esc(cvData.profile.headline)}</p>
+          <p class="hero-role">${esc(servicesMeta.portfolioHeadline)}</p>
           <p class="hero-summary">
             B.Sc. Computer Science graduate from Nasarawa State University, Keffi, with practical foundations in
             routing and switching, TCP/IP, cybersecurity, and machine learning. Passionate about building secure,
@@ -403,8 +456,54 @@ const html = `<!DOCTYPE html>
       </div>
     </section>
 
+    <!-- ── Digital Services & Entrepreneurship (Digital$Money) ── -->
+    <section class="section section-surface" id="services">
+      <div class="container">
+        <header class="section-header">
+          <div class="services-brand-strip">
+            <span class="services-brand-name">${esc(servicesMeta.brandName)}</span>
+            <span class="services-brand-sep" aria-hidden="true">&middot;</span>
+            <span>${esc(servicesMeta.brandTagline)}</span>
+          </div>
+          <h2 class="section-title">${esc(servicesMeta.sectionTitle)}</h2>
+          <p class="section-subtitle">
+            ${esc(servicesMeta.sectionSubtitle)}
+          </p>
+        </header>
+
+        <div class="services-grid">
+          ${servicesHtml}
+        </div>
+
+        <div class="services-info-bar" aria-label="Digital$Money service information">
+          <div>
+            <span class="info-item-label">Business Brand</span>
+            <p class="info-item-value">${esc(servicesMeta.brandName)} &mdash; student &amp; digital support</p>
+          </div>
+          <div>
+            <span class="info-item-label">Service Area</span>
+            <p class="info-item-value">${esc(servicesMeta.serviceArea)}</p>
+          </div>
+          <div>
+            <span class="info-item-label">Availability</span>
+            <p class="info-item-value">${esc(servicesMeta.availability)}</p>
+          </div>
+          <div>
+            <span class="info-item-label">WhatsApp Enquiries</span>
+            <p class="info-item-value">
+              <a href="${esc(whatsappGeneralUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+                servicesMeta.phoneDisplay
+              )}</a>
+              &nbsp;&middot;&nbsp;
+              <a href="#contact">All contact options</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── Dedicated Curriculum Vitae Section ── -->
-    <section class="section section-surface" id="cv">
+    <section class="section" id="cv">
       <div class="container">
         <header class="section-header">
           <p class="section-label">Curriculum Vitae</p>
@@ -471,14 +570,16 @@ const html = `<!DOCTYPE html>
     </section>
 
     <!-- ── Contact ── -->
-    <section class="section" id="contact">
+    <section class="section section-surface" id="contact">
       <div class="container">
         <header class="section-header">
           <p class="section-label">Contact</p>
           <h2 class="section-title">Get in touch</h2>
           <p class="section-subtitle">
             Open to graduate roles, research opportunities, technology fellowships, and collaborations in networking,
-            cybersecurity, AI/ML, and IT support.
+            cybersecurity, AI/ML, and IT support &mdash; as well as direct ${esc(
+              servicesMeta.brandName
+            )} service enquiries.
           </p>
         </header>
 
@@ -486,6 +587,10 @@ const html = `<!DOCTYPE html>
           <a href="${emailHref}" class="contact-card">
             <span class="contact-label">Email</span>
             <span class="contact-value">umarimran274@gmail.com</span>
+          </a>
+          <a href="${esc(whatsappGeneralUrl)}" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-label">WhatsApp (${esc(servicesMeta.brandName)})</span>
+            <span class="contact-value">${esc(servicesMeta.phoneDisplay)}</span>
           </a>
           <a href="${esc(phone.href)}" class="contact-card">
             <span class="contact-label">Telephone</span>
@@ -503,16 +608,15 @@ const html = `<!DOCTYPE html>
             <span class="contact-label">Portfolio</span>
             <span class="contact-value">${esc(portfolio.label)}</span>
           </a>
-          <div class="contact-card">
-            <span class="contact-label">Location</span>
-            <span class="contact-value">${esc(cvData.profile.location)}</span>
-          </div>
         </div>
 
         <div class="contact-cta-bar">
-          <p><strong>Interested in working together?</strong> Reach out directly by email or grab the latest PDF copy of my CV.</p>
+          <p><strong>Interested in working together or requesting a service?</strong> Reach out directly by email or WhatsApp, or grab the latest PDF copy of my CV.</p>
           <div class="contact-cta-actions">
             <a href="${emailInquiryHref}" class="btn btn-cyan">Email umarimran274@gmail.com</a>
+            <a href="${esc(whatsappGeneralUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">WhatsApp ${esc(
+              servicesMeta.phoneDisplay
+            )}</a>
             <a href="${esc(cvData.meta.pdfFilename)}" download="${esc(cvData.meta.pdfFilename)}" class="btn btn-outline-light">Download CV (PDF)</a>
           </div>
         </div>
@@ -526,19 +630,21 @@ const html = `<!DOCTYPE html>
       <div class="footer-inner">
         <div>
           <p class="footer-brand">${esc(cvData.profile.fullName)}</p>
-          <p class="footer-sub">Computer Science Graduate &middot; ${esc(cvData.profile.location)}</p>
+          <p class="footer-sub">Computer Science Graduate &middot; ${esc(servicesMeta.brandName)} &middot; ${esc(cvData.profile.location)}</p>
         </div>
         <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#services">Services</a>
           <a href="${esc(cvData.meta.pdfFilename)}" download="${esc(cvData.meta.pdfFilename)}">Download CV</a>
           <a href="cv.html">Preview CV</a>
           <a href="${emailHref}">Email</a>
+          <a href="${esc(whatsappGeneralUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="${esc(linkedin.href)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="${esc(github.href)}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 ${esc(cvData.profile.fullName)}. All rights reserved.</span>
-        <span>CV PDF kept separate from portfolio profile photograph.</span>
+        <span>CV PDF kept separate from portfolio profile photograph &amp; business services.</span>
       </div>
     </div>
   </footer>
@@ -555,10 +661,19 @@ const forbidden = [
   /expected\s+(?:graduation|2026)/i,
   /undergraduate\s+student/i,
   /3\.14/,
+  /physical\s+delivery/i,
 ];
 for (const regex of forbidden) {
   if (regex.test(html)) {
     throw new Error(`Portfolio validation failed: matched forbidden pattern ${regex}`);
+  }
+}
+
+for (const svc of serviceCategories) {
+  const expectedPrefix = `https://wa.me/${servicesMeta.whatsappDigits}?text=`;
+  const url = buildWhatsAppUrl(svc.whatsappTopic);
+  if (!url.startsWith(expectedPrefix) || !html.includes(esc(url))) {
+    throw new Error(`Portfolio validation failed: missing WhatsApp enquiry link for ${svc.title}`);
   }
 }
 
