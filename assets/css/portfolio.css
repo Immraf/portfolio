@@ -1077,6 +1077,13 @@ a.contact-card:hover {
   word-break: break-word;
 }
 
+.contact-card-action {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cyan-dark);
+}
+
 .contact-cta-bar {
   margin-top: 28px;
   padding: 24px 28px;
@@ -1145,6 +1152,12 @@ a.contact-card:hover {
   text-decoration: none;
   color: #d6e3ef;
   transition: color 0.15s ease;
+}
+
+.footer-link-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .footer-links a:hover {

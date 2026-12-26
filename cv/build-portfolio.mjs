@@ -50,9 +50,9 @@ function classifyCredential(cred) {
 
 const pdfBytes = fs.existsSync(pdfPath) ? fs.statSync(pdfPath).size : 0;
 const pdfSizeKb = pdfBytes > 0 ? `${Math.round(pdfBytes / 1024)} KB` : "PDF";
-const emailHref = "mailto:umarimran274@gmail.com";
+const emailHref = "/contact";
 const emailInquiryHref =
-  "mailto:umarimran274@gmail.com?subject=Opportunity%20%2F%20CV%20Inquiry%20%E2%80%94%20Umar%20Imran%20Bin";
+  "/contact?subject=Opportunity%20%2F%20CV%20Inquiry%20%E2%80%94%20Umar%20Imran%20Bin";
 const linkedin = cvData.profile.contacts.find((c) => c.type === "linkedin");
 const github = cvData.profile.contacts.find((c) => c.type === "github");
 const phone = cvData.profile.contacts.find((c) => c.type === "phone");
@@ -226,7 +226,7 @@ const html = `<!DOCTYPE html>
           <li><a href="#credentials">Credentials</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#cv">CV</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="${emailHref}">Contact</a></li>
         </ul>
       </nav>
 
@@ -260,7 +260,7 @@ const html = `<!DOCTYPE html>
         <li><a href="#credentials">Credentials</a></li>
         <li><a href="#services">Digital Services</a></li>
         <li><a href="#cv">Curriculum Vitae</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="${emailHref}">Contact</a></li>
       </ul>
       <div class="mobile-drawer-actions">
         <a href="${esc(cvData.meta.pdfFilename)}" download="${esc(cvData.meta.pdfFilename)}" class="btn btn-cyan">
@@ -296,7 +296,13 @@ const html = `<!DOCTYPE html>
               Download CV (PDF)
             </a>
             <a href="cv.html" class="btn btn-outline-light btn-lg">Preview CV</a>
-            <a href="${emailHref}" class="btn btn-outline-light btn-lg">Email Me</a>
+            <a href="${emailHref}" class="btn btn-outline-light btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Email Me
+            </a>
           </div>
 
           <div class="hero-meta-row">
@@ -587,6 +593,7 @@ const html = `<!DOCTYPE html>
           <a href="${emailHref}" class="contact-card">
             <span class="contact-label">Email</span>
             <span class="contact-value">umarimran274@gmail.com</span>
+            <span class="contact-card-action">Open email composer &rarr;</span>
           </a>
           <a href="${esc(whatsappGeneralUrl)}" target="_blank" rel="noopener noreferrer" class="contact-card">
             <span class="contact-label">WhatsApp (${esc(servicesMeta.brandName)})</span>
@@ -611,9 +618,15 @@ const html = `<!DOCTYPE html>
         </div>
 
         <div class="contact-cta-bar">
-          <p><strong>Interested in working together or requesting a service?</strong> Reach out directly by email or WhatsApp, or grab the latest PDF copy of my CV.</p>
+          <p><strong>Interested in working together or requesting a service?</strong> Send a message directly through the portfolio, reach out on WhatsApp, or grab my latest CV.</p>
           <div class="contact-cta-actions">
-            <a href="${emailInquiryHref}" class="btn btn-cyan">Email umarimran274@gmail.com</a>
+            <a href="${emailInquiryHref}" class="btn btn-cyan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Contact Me
+            </a>
             <a href="${esc(whatsappGeneralUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">WhatsApp ${esc(
               servicesMeta.phoneDisplay
             )}</a>
@@ -636,7 +649,13 @@ const html = `<!DOCTYPE html>
           <a href="#services">Services</a>
           <a href="${esc(cvData.meta.pdfFilename)}" download="${esc(cvData.meta.pdfFilename)}">Download CV</a>
           <a href="cv.html">Preview CV</a>
-          <a href="${emailHref}">Email</a>
+          <a href="${emailHref}" class="footer-link-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Email
+          </a>
           <a href="${esc(whatsappGeneralUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="${esc(linkedin.href)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="${esc(github.href)}" target="_blank" rel="noopener noreferrer">GitHub</a>

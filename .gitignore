@@ -1,0 +1,18 @@
+# Environment secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Dependencies & build caches
+node_modules/
+.vercel/
+npm-debug.log*
+
+# Temporary print artifact
+cv/.cv-print.html
+
+# OS files
+.DS_Store
+Thumbs.db

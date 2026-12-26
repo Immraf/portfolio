@@ -64,6 +64,7 @@ function buildPreviewHtml(markup) {
     </div>
     <div class="toolbar-actions">
       <a class="toolbar-btn toolbar-btn-outline" href="./index.html">&larr; Back to Portfolio</a>
+      <a class="toolbar-btn toolbar-btn-outline" href="/contact">Email Me</a>
       <button type="button" class="toolbar-btn toolbar-btn-navy" onclick="window.print()">Print / Save PDF</button>
       <a class="toolbar-btn toolbar-btn-primary" href="./${cvData.meta.pdfFilename}" download="${cvData.meta.pdfFilename}">Download PDF</a>
     </div>
