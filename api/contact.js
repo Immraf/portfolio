@@ -614,7 +614,7 @@ async function deliverViaProvider(config, payload) {
   const overrideBase = (process.env.EMAIL_API_BASE_URL || "").trim().replace(/\/+$/, "");
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10_000);
+  const timeout = setTimeout(() => controller.abort(), 8_500);
 
   try {
     if (config.provider === "resend") {

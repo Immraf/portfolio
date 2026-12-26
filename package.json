@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "build": "node cv/build-portfolio.mjs && node cv/build-pdf.mjs",
+    "build": "node cv/build-portfolio.mjs",
     "build:portfolio": "node cv/build-portfolio.mjs",
     "build:cv": "node cv/build-pdf.mjs",
     "test": "node --test tests/contact-api.test.mjs"

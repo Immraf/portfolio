@@ -1,17 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/contact/email",
       "destination": "/contact"
     }
   ],
-  "functions": {
-    "api/contact.js": {
-      "maxDuration": 15
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",
